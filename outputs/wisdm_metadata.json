@@ -1,0 +1,61 @@
+{
+  "dataset": "wisdm",
+  "release": "WISDM Activity Recognition v1.1 (WISDM_ar_v1.1_raw.txt)",
+  "units": "m/s^2 (gravity retained; no axis rotation; no per-window/global normalization)",
+  "channels": [
+    "x",
+    "y",
+    "z"
+  ],
+  "sensor": "accelerometer only (gyroscope excluded)",
+  "label_mapping": {
+    "Walking": 0,
+    "Upstairs": 1,
+    "Downstairs": 2,
+    "Sitting": 3,
+    "Standing": 4
+  },
+  "excluded_activities": [
+    "Jogging"
+  ],
+  "sampling_rate_hz": 20,
+  "window_length": 100,
+  "stride": 50,
+  "feature_names": [
+    "x_mean",
+    "x_std",
+    "x_min",
+    "x_max",
+    "x_median",
+    "x_rms",
+    "x_dom_freq",
+    "y_mean",
+    "y_std",
+    "y_min",
+    "y_max",
+    "y_median",
+    "y_rms",
+    "y_dom_freq",
+    "z_mean",
+    "z_std",
+    "z_min",
+    "z_max",
+    "z_median",
+    "z_rms",
+    "z_dom_freq"
+  ],
+  "n_windows": 4879,
+  "discard_stats": {
+    "malformed_lines": 11734,
+    "bad_numeric_or_timestamp_rows": 12845,
+    "rows_after_parse": 1073630,
+    "rows_before_filter": 1086475,
+    "dropped_activity_rows": 324602,
+    "dropped_activities": [
+      "Jogging"
+    ],
+    "raw_segments": 21750,
+    "segments_discarded_too_short": 3361,
+    "segments_kept": 18389
+  }
+}

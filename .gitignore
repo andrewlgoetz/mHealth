@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# Raw datasets (download separately; large)
+data/raw/*.txt
+
+# Large generated arrays (regenerate via the pipeline)
+outputs/*.npz
+
+# Slurm run logs
+slurm/logs/*.out
+slurm/logs/*.err
+
+# Generated bundles
+*.zip
+
+# Keep folder structure / small deliverables are tracked:
+#   outputs/*.json, outputs/*.xlsx, outputs/figures/*, outputs/rq2_for_siddharth/*
+!data/raw/.gitkeep
+!slurm/logs/.gitkeep
