@@ -1,0 +1,163 @@
+Implement preprocessing for your assigned dataset using this shared specification. Both datasets must produce interchangeable inputs for our Random Forest, 1D CNN, and adaptation experiments. Keep the code straightforward: NumPy, pandas, and SciPy; simple functions rather than a complex framework.
+
+1. Use these exact dataset releases
+
+UCI: Smartphone-Based Recognition of Human Activities and Postural Transitions (HAPT), UCI dataset 341. Load the continuous RawData/acc_expXX_userYY.txt recordings and activity intervals from RawData/labels.txt. Check the annotation indexing convention when translating intervals into Python slices.
+
+WISDM: Activity Recognition v1.1, using WISDM_ar_v1.1_raw.txt, with six original activities.
+
+Do not substitute another WISDM release, use precomputed dataset features, or reconstruct continuous recordings by concatenating existing overlapping windows.
+
+2. Keep the same signals and units
+
+Use only total accelerometer readings, including gravity, ordered x, y, z.
+
+Convert UCI acceleration from g to m/s² by multiplying by 9.80665.
+
+Keep WISDM acceleration in m/s².
+
+Exclude gyroscope data.
+
+Do not remove gravity, rotate axes, normalize each window, or standardize the complete dataset.
+
+Preserve the recorded phone orientation; orientation differences are part of the transfer problem.
+
+3. Use this exact activity mapping
+
+Activity
+
+Saved ID
+
+Walking
+
+0
+
+Upstairs
+
+1
+
+Downstairs
+
+2
+
+Sitting
+
+3
+
+Standing
+
+4
+
+Map the original numeric UCI labels and WISDM text labels explicitly. Exclude jogging, lying, postural transitions, and unlabelled intervals.
+
+4. Preserve recording boundaries and match sampling rates
+
+Process each continuous, single-participant, single-activity segment separately. Never join recordings or concatenate separated intervals of the same activity.
+
+UCI: treat each annotated activity interval within an experiment as a separate segment. Resample from 50 Hz to 20 Hz using scipy.signal.resample_poly(segment, up=2, down=5, axis=0), which includes anti-alias filtering.
+
+WISDM: parse timestamps as nanoseconds. Preserve file order and split segments at participant/activity changes, timestamp resets, or gaps exceeding 0.25 seconds. Remove duplicate timestamps within a segment. Interpolate each valid segment onto a regular 0.05-second grid, without extrapolation.
+
+Discard malformed/nonfinite readings and invalid timestamps; do not bridge a resulting long gap or an excluded activity interval.
+
+Record how many readings and segments are discarded.
+
+5. Create identical windows
+
+After resampling, use:
+
+Window length: 100 samples = 5 seconds.
+
+Stride: 50 samples = 50% overlap.
+
+Start positions within each segment: 0, 50, 100, ....
+
+Keep only complete windows; discard short segments and incomplete final windows.
+
+Every window must belong to exactly one participant, recording segment, and activity.
+
+Keep segment IDs and window start positions so RQ3 can select non-overlapping labelled examples. Windows starting at 0, 100, 200, ... within each segment provide a simple non-overlapping candidate pool.
+
+6. Save the same output schema
+
+Save one unstandardized .npz file per dataset, with these keys:
+
+Key
+
+Format
+
+X
+
+float32, shape (N, 100, 3), acceleration in m/s²
+
+y
+
+int64, shape (N,), labels 0–4
+
+participant_id
+
+String array (N,), e.g. uci_01 or wisdm_01
+
+segment_id
+
+String array (N,), unique within the dataset
+
+start_sample
+
+int64, shape (N,), start within the resampled segment
+
+All arrays must have matching row order. Prefix participant IDs with the dataset name so IDs cannot accidentally collide.
+
+Save a small JSON metadata file recording the release, units, channels, label mapping, sampling rate, window length, and stride.
+
+The CNN uses X directly; a PyTorch loader can transpose it to (N, 3, 100).
+
+7. Use one shared Random Forest feature function
+
+Compute features from these same unstandardized windows. Do not use UCI’s supplied 561 features or WISDM’s supplied transformed features.
+
+For each axis, calculate, in this order:
+
+mean, standard deviation, minimum, maximum, median, RMS, dominant frequency
+
+Use population standard deviation (ddof=0). Calculate dominant frequency using the mean-centred signal’s FFT, excluding the zero-frequency bin; return zero for a constant signal.
+
+Concatenate features in x, y, z order, giving 21 features per window. Both datasets must call the same function with the same feature ordering.
+
+8. Generate participant splits once and reuse them
+
+Use five repetitions with seeds 42, 43, 44, 45, 46. For each dataset and repetition:
+
+Reserve 30% of participants for testing, rounding up.
+
+The remaining participants form the development/adaptation pool.
+
+When this dataset is the source, reserve 20% of that pool for validation, rounding up; use the remainder for training.
+
+When this dataset is the target, use its full development/adaptation pool for adaptation.
+
+Save participant assignments in a shared JSON manifest. All baseline and adaptation code must load these assignments rather than generate its own splits.
+
+Require all five activities in training, validation, and test groups. If necessary, deterministically retry participant shuffling using class availability only, never model performance. Participants must never overlap between training, validation, and test groups.
+
+9. Leave statistical normalization to the experiment code
+
+Save physical-unit windows and extracted features without fitted normalization.
+
+Baselines fit normalization using source-training data only and apply those statistics to validation and target-test inputs.
+
+RQ3 normalization estimates target statistics using target-adaptation participants only.
+
+Fine-tuning alone retains baseline preprocessing.
+
+Target-test data must never determine normalization, CORAL alignment, or training settings.
+
+Do not balance, augment, or subsample the saved datasets. Label-budget sampling happens later.
+
+10. Verify compatibility
+
+Check array shapes, dtypes, finite values, label mapping, feature ordering, and participant separation. Print window counts by activity and participant.
+
+For RQ3, report whether each adaptation pool contains at least 50 non-overlapping windows per activity. If not, flag the shortage; do not duplicate windows or silently reduce the budget.
+
+Implement preprocessing and these checks only. Keep model training and adaptation separate.
