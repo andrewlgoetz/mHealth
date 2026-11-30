@@ -11,14 +11,14 @@ Only the latest complete run's rows are used (deduplicated by model/condition/se
 Run:  .venv/bin/python -m src.make_report_excel
 """
 from __future__ import annotations
+import argparse
+from pathlib import Path
 import numpy as np
 from openpyxl import load_workbook, Workbook
 from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
 
 from config import OUTPUT_DIR, ID_TO_LABEL, N_CLASSES
 
-SRC = OUTPUT_DIR / "results.xlsx"
-DST = OUTPUT_DIR / "final_report_results.xlsx"
 
 CONDITION_ORDER = ["in_domain", "unseen_subject", "cross_dataset"]
 CONDITION_LABEL = {
@@ -37,8 +37,8 @@ CENTER = Alignment(horizontal="center")
 THIN = Border(*[Side(style="thin", color="BBBBBB")] * 4)
 
 
-def _load_rows():
-    ws = load_workbook(SRC).active
+def _load_rows(path):
+    ws = load_workbook(path).active
     rows = list(ws.iter_rows(values_only=True))
     hdr = {name: i for i, name in enumerate(rows[0])}
     latest = {}
@@ -70,8 +70,10 @@ def _style_header(ws, row, ncols):
         cell.border = THIN
 
 
-def build():
-    hdr, latest = _load_rows()
+def build(run_dir=OUTPUT_DIR, source="wisdm", target="uci"):
+    hdr, latest = _load_rows(run_dir / "results.xlsx")
+    output = run_dir / "final_report_results.xlsx"
+    condition_label = dict(CONDITION_LABEL, cross_dataset=f"Cross-dataset ({source.upper()}->{target.upper()})")
     wb = Workbook()
 
     # ---------------- Sheet 1: Summary ----------------
@@ -85,7 +87,7 @@ def build():
             acc, f1, _ = _collect(hdr, latest, model, cond)
             if len(acc) == 0:
                 continue
-            ws.append([MODEL_LABEL[model], CONDITION_LABEL[cond],
+            ws.append([MODEL_LABEL[model], condition_label[cond],
                        round(acc.mean(), 3), round(acc.std(), 3),
                        round(f1.mean(), 3), round(f1.std(), 3), len(acc)])
     for col in "ABCDEFG":
@@ -93,7 +95,7 @@ def build():
 
     # ---------------- Sheet 2: Table 1 (RQ1 gap) ----------------
     ws2 = wb.create_sheet("Table1_RQ1")
-    ws2.append(["Table 1 - RQ1: Generalization gap (WISDM source). Mean +/- std over 5 seeds."])
+    ws2.append([f"Table 1 - RQ1: Generalization gap ({source.upper()} source). Mean +/- std over 5 seeds."])
     ws2["A1"].font = BOLD
     ws2.append(["Model", "Condition", "Accuracy", "Macro F1"])
     _style_header(ws2, 2, 4)
@@ -102,7 +104,7 @@ def build():
             acc, f1, _ = _collect(hdr, latest, model, cond)
             if len(acc) == 0:
                 continue
-            ws2.append([MODEL_LABEL[model], CONDITION_LABEL[cond],
+            ws2.append([MODEL_LABEL[model], condition_label[cond],
                         f"{acc.mean():.3f} +/- {acc.std():.3f}",
                         f"{f1.mean():.3f} +/- {f1.std():.3f}"])
     for col, w in zip("ABCD", [16, 26, 18, 18]):
@@ -120,7 +122,7 @@ def build():
             acc, f1, perclass = _collect(hdr, latest, model, cond)
             if len(acc) == 0:
                 continue
-            row = [MODEL_LABEL[model], CONDITION_LABEL[cond]]
+            row = [MODEL_LABEL[model], condition_label[cond]]
             row += [round(float(np.mean(perclass[ID_TO_LABEL[i]])), 3) for i in range(N_CLASSES)]
             ws3.append(row)
     for col in "ABCDEFG":
@@ -133,23 +135,28 @@ def build():
     _style_header(ws4, 1, len(cols))
     for (model, cond, seed), r in sorted(latest.items(), key=lambda kv: (kv[0][0], kv[0][1], int(kv[0][2]))):
         ws4.append([
-            MODEL_LABEL[model], r[hdr["source"]], r[hdr["target"]] or "", CONDITION_LABEL[cond], seed,
+            MODEL_LABEL[model], r[hdr["source"]], r[hdr["target"]] or "", condition_label[cond], seed,
             r[hdr["accuracy"]], r[hdr["macro_f1"]],
         ] + [r[hdr[c]] for c in PER_CLASS_COLS])
     for col in "ABCDEFGHIJKLM":
         ws4.column_dimensions[col].width = 15
 
-    wb.save(DST)
-    print(f"Wrote {DST}")
+    wb.save(output)
+    print(f"Wrote {output}")
     # quick console echo of the headline table
     print("\nTable 1 (RQ1 generalization gap):")
     for model in ["random_forest", "cnn"]:
         for cond in CONDITION_ORDER:
             acc, f1, _ = _collect(hdr, latest, model, cond)
             if len(acc):
-                print(f"  {MODEL_LABEL[model]:<14} {CONDITION_LABEL[cond]:<26} "
+                print(f"  {MODEL_LABEL[model]:<14} {condition_label[cond]:<26} "
                       f"acc {acc.mean():.3f}+/-{acc.std():.3f}  macroF1 {f1.mean():.3f}+/-{f1.std():.3f}")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--source", default="wisdm")
+    parser.add_argument("--target", default="uci")
+    args = parser.parse_args()
+    build(args.run_dir, args.source, args.target)

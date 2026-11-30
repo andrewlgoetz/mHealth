@@ -1,4 +1,6 @@
-data/
+# Local datasets and preprocessed data
+/data/
+
 # Python
 __pycache__/
 *.pyc
@@ -7,14 +9,17 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Raw datasets (download separately; large)
-data/raw/*.txt
+# Reproducible arrays, model artifacts, and RQ3 preparation
+/outputs/**/*.npz
+/outputs/**/*.npy
+/outputs/**/models/
+/outputs/*_rq3_preparation.json
 
-# UCI handoff data (from the UCI side; regenerable, not committed)
-data/uci.npz/
-
-# Large generated arrays (regenerate via the pipeline)
-outputs/*.npz
+# Reruns keep the final workbook, combined figures, and per-class F1
+/outputs/**/figures/cm_*.png
+/outputs/baseline_rerun/**/results.xlsx
+/outputs/baseline_rerun/**/rq2_for_siddharth/confusion_*.csv
+/outputs/baseline_rerun/**/rq2_for_siddharth/rq2_insights.md
 
 # Slurm run logs
 slurm/logs/*.out
@@ -23,7 +28,4 @@ slurm/logs/*.err
 # Generated bundles
 *.zip
 
-# Keep folder structure / small deliverables are tracked:
-#   outputs/*.json, outputs/*.xlsx, outputs/figures/*, outputs/rq2_for_siddharth/*
-!data/raw/.gitkeep
 !slurm/logs/.gitkeep

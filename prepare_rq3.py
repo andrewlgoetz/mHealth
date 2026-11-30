@@ -1,4 +1,4 @@
-"""Prepare UCI target normalization statistics and labeled samples for RQ3."""
+"""Prepare target normalization statistics and labeled samples for RQ3."""
 
 import argparse
 import json
@@ -6,8 +6,10 @@ from pathlib import Path
 
 import numpy as np
 
+from config import OUTPUT_DIR
 from prepare_uci import validate_splits, validate_windows
 from preprocessing_common import ACTIVITY_NAMES, CHANNELS, RF_FEATURE_NAMES, WINDOW_LENGTH
+from src.features import FEATURE_NAMES, features_for_windows
 
 
 BUDGETS = (1, 5, 10, 20, 50)
@@ -72,40 +74,58 @@ def prepare_target(data, rf_features, splits):
 
 
 def main():
-    default_dir = Path(__file__).resolve().parent / "data" / "processed"
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--processed-dir", type=Path, default=default_dir)
+    parser.add_argument("--target", choices=["uci", "wisdm"], default="uci")
+    parser.add_argument("--processed-dir", type=Path)
     args = parser.parse_args()
-    processed = args.processed_dir
+    if args.target == "uci":
+        processed = args.processed_dir or Path(__file__).resolve().parent / "data" / "processed"
+        window_file = "uci.npz"
+        manifest = json.loads((processed / "participant_splits.json").read_text(encoding="utf-8"))
+        splits = manifest["uci"]
+        metadata = json.loads((processed / "uci_metadata.json").read_text(encoding="utf-8"))
+        if metadata["rf_feature_order"] != RF_FEATURE_NAMES:
+            raise ValueError("UCI Random Forest features do not match the shared column order.")
+        rf_features = np.load(processed / "uci_rf_features.npy", allow_pickle=False)
+        feature_order = RF_FEATURE_NAMES
+    else:
+        processed = args.processed_dir or OUTPUT_DIR
+        window_file = "wisdm_windows.npz"
+        manifest = json.loads((processed / "wisdm_splits.json").read_text(encoding="utf-8"))
+        splits = {}
+        for seed, split in manifest["splits"].items():
+            splits[seed] = {
+                "train": split["train"],
+                "validation": split["val"],
+                "test": split["test"],
+                "adaptation": split["adaptation_pool"],
+            }
+        feature_order = FEATURE_NAMES
 
-    with np.load(processed / "uci.npz", allow_pickle=False) as saved:
+    with np.load(processed / window_file, allow_pickle=False) as saved:
         data = dict(saved)
-    rf_features = np.load(processed / "uci_rf_features.npy", allow_pickle=False)
-    manifest = json.loads((processed / "participant_splits.json").read_text(encoding="utf-8"))
-    metadata = json.loads((processed / "uci_metadata.json").read_text(encoding="utf-8"))
+    validate_windows(data, participant_prefix=f"{args.target}_")
+    validate_splits(data, splits)
+    if args.target == "wisdm":
+        rf_features = features_for_windows(data["X"])
+    if rf_features.shape != (len(data["y"]), len(feature_order)):
+        raise ValueError("Expected one row of Random Forest features per window.")
 
-    validate_windows(data)
-    validate_splits(data, manifest["uci"])
-    if metadata["rf_feature_order"] != RF_FEATURE_NAMES:
-        raise ValueError("UCI Random Forest features do not match the shared column order.")
-    if rf_features.shape != (len(data["y"]), len(RF_FEATURE_NAMES)):
-        raise ValueError("Expected one row of 21 Random Forest features per UCI window.")
-
-    split_results = prepare_target(data, rf_features, manifest["uci"])
+    split_results = prepare_target(data, rf_features, splits)
     output = {
-        "target": "uci",
-        "window_file": "uci.npz",
+        "target": args.target,
+        "window_file": window_file,
         "budgets_per_activity": BUDGETS,
         "sampling_repetitions": SAMPLING_REPETITIONS,
         "sampling_seed_rule": "Seed each split's sampler with its saved split seed.",
         "row_index_rule": "Use the first budget rows per activity in the selected repetition.",
         "cnn_channel_order": CHANNELS,
-        "rf_feature_order": RF_FEATURE_NAMES,
+        "rf_feature_order": feature_order,
         "splits": split_results,
     }
-    output_path = processed / "uci_rq3_preparation.json"
+    output_path = processed / f"{args.target}_rq3_preparation.json"
     output_path.write_text(json.dumps(output, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(f"Saved UCI RQ3 preparation for {len(split_results)} splits to {output_path}")
+    print(f"Saved {args.target.upper()} RQ3 preparation for {len(split_results)} splits to {output_path}")
     for seed, split_result in split_results.items():
         counts = split_result["non_overlapping_candidates_by_activity"]
         print(f"Split {seed} non-overlapping windows in activity order 0 to 4: {list(counts.values())}")

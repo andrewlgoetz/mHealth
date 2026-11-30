@@ -165,7 +165,7 @@ def make_splits(data):
     return splits
 
 
-def validate_windows(data):
+def validate_windows(data, participant_prefix="uci_"):
     windows = data["X"]
     count = len(windows)
     if windows.shape != (count, WINDOW_LENGTH, len(CHANNELS)) or windows.dtype != np.float32:
@@ -181,8 +181,8 @@ def validate_windows(data):
             raise ValueError(f"Expected a string vector of length N for {key}")
     if set(data["y"]) != set(range(len(ACTIVITY_NAMES))):
         raise ValueError("Expected all five activity IDs, 0 through 4")
-    if not all(person.startswith("uci_") for person in data["participant_id"]):
-        raise ValueError("Expected participant IDs to start with uci_")
+    if not all(person.startswith(participant_prefix) for person in data["participant_id"]):
+        raise ValueError(f"Expected participant IDs to start with {participant_prefix}")
 
     # Each segment has one participant and activity, with consecutive window starts.
     segment_info = {}

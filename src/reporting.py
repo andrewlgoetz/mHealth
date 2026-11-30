@@ -78,12 +78,14 @@ def append_result(model, source, target, condition, seed, metrics,
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "model": model, "source": source, "target": target or "",
         "condition": condition, "seed": seed,
-        "accuracy": round(metrics["accuracy"], 4),
-        "macro_f1": round(metrics["macro_f1"], 4),
+        "accuracy": metrics["accuracy"],
+        "macro_f1": metrics["macro_f1"],
     }
     for i in range(N_CLASSES):
-        row[f"f1_{ID_TO_LABEL[i]}"] = round(metrics["per_class_f1"][ID_TO_LABEL[i]], 4)
+        row[f"f1_{ID_TO_LABEL[i]}"] = metrics["per_class_f1"][ID_TO_LABEL[i]]
     ws.append([row[c] for c in COLUMNS])
+    for cell in ws[ws.max_row][6:]:
+        cell.number_format = "0.0000"
     wb.save(path)
 
 

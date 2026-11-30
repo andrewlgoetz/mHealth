@@ -1,159 +1,133 @@
-"""
-Step 1 — baseline experiments for RQ1 (generalization gap).
-
-Runs a selectable model (Random Forest and/or 1D CNN) under three conditions, over the 5 seeds
-in the shared manifest:
-
-  (1) in-domain      : train on source-train subjects, evaluate on source-VAL subjects
-  (2) unseen-subject : train on source-train subjects, evaluate on source-TEST subjects
-  (3) cross-dataset  : train on the full source dataset, evaluate on the target test subjects
-                       (requires the target .npz to exist)
-
-Design choices for this project:
-  - Random Forest runs on CPU (fast; no GPU needed).
-  - 1D CNN uses the GPU when available (meant for the Slurm gpunodes partition).
-  - splits come from the shared manifest (never regenerated)
-  - normalization fit on SOURCE-TRAIN only
-  - every result is printed cleanly AND appended to outputs/results.xlsx
-
-Usage (from har_pipeline/):
-    python -m src.run_baselines --model rf                    # RF only, CPU
-    python -m src.run_baselines --model cnn                   # CNN only (GPU if present)
-    python -m src.run_baselines --model both --target uci     # both + cross-dataset
-"""
-from __future__ import annotations
+"""Train and save the RQ1 baselines, then evaluate the saved-split conditions."""
 import argparse
+import json
+from pathlib import Path
 
+import joblib
 import numpy as np
+import torch
 
-from config import OUTPUT_DIR, DATASET_NAME
-from src.datasets import WindowSet, load_manifest, available
+from config import DATASET_NAME, OUTPUT_DIR
+from src.datasets import WindowSet, load_manifest
 from src.evaluation import (
-    compute_metrics, aggregate_over_seeds, FeatureStandardizer, ChannelStandardizer,
+    ChannelStandardizer, FeatureStandardizer, aggregate_over_seeds, compute_metrics,
 )
-from src.models import RandomForestBaseline, CNNBaseline
-from src.reporting import Log, append_result, append_aggregate, RESULTS_XLSX
+from src.features import FEATURE_NAMES
+from src.models import CNNBaseline, RandomForestBaseline
+from src.reporting import Log, append_aggregate, append_result
 
 
-# --------------------------------------------------------------------------- single runs
-def _rf_once(src, tr_mask, ev_mask, seed, tgt=None, tgt_mask=None):
-    """Train RF on source-train features, evaluate on eval set (CPU)."""
-    Xtr, ytr = src.subset(tr_mask)
-    if tgt is None:
-        Xev, yev = src.subset(ev_mask)
+MODEL_NAMES = {"rf": "random_forest", "cnn": "cnn"}
+
+
+def train_and_save(key, source, labels, seed, artifact_dir, split):
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    details = {"seed": seed, "source_train_participants": split["train"]}
+    if key == "rf":
+        model = RandomForestBaseline(random_state=seed)
+        standardizer = FeatureStandardizer().fit(source)
+        model.fit(standardizer.transform(source), labels)
+        np.savez_compressed(artifact_dir / "source_training.npz", X=source, y=labels)
+        joblib.dump(model.clf, artifact_dir / "model.joblib")
+        details["settings"] = model.clf.get_params()
+        details["feature_order"] = FEATURE_NAMES
     else:
-        Xev, yev = tgt.subset(tgt_mask)
-    rf = RandomForestBaseline(random_state=seed)
-    Ftr, Fev = rf.extract(Xtr), rf.extract(Xev)
-    std = FeatureStandardizer().fit(Ftr)          # source-train only
-    rf.fit(std.transform(Ftr), ytr)
-    return compute_metrics(yev, rf.predict(std.transform(Fev)))
+        model = CNNBaseline(seed=seed)
+        standardizer = ChannelStandardizer().fit(source)
+        model.fit(standardizer.transform(source), labels)
+        weights = {name: value.cpu() for name, value in model.model.state_dict().items()}
+        torch.save(weights, artifact_dir / "model.pt")
+        details["settings"] = {
+            "epochs": model.epochs, "batch_size": model.batch_size, "lr": model.lr,
+        }
+        details["channels"] = ["x", "y", "z"]
+        details["final_layer"] = "classifier"
+
+    details["mean"] = standardizer.mean_.tolist()
+    details["std"] = standardizer.std_.tolist()
+    (artifact_dir / "training.json").write_text(
+        json.dumps(details, indent=2) + "\n", encoding="utf-8"
+    )
+    return model, standardizer
 
 
-def _cnn_once(src, tr_mask, ev_mask, seed, tgt=None, tgt_mask=None):
-    """Train CNN on source-train raw windows, evaluate on eval set (GPU if available)."""
-    Xtr, ytr = src.subset(tr_mask)
-    if tgt is None:
-        Xev, yev = src.subset(ev_mask)
-    else:
-        Xev, yev = tgt.subset(tgt_mask)
-    std = ChannelStandardizer().fit(Xtr)          # source-train only
-    cnn = CNNBaseline(seed=seed)
-    cnn.fit(std.transform(Xtr), ytr)
-    return compute_metrics(yev, cnn.predict(std.transform(Xev)))
+def run_model(key, source_name, target_name=None, run_dir=OUTPUT_DIR):
+    model_label = MODEL_NAMES[key]
+    source = WindowSet.load(source_name)
+    source_splits = load_manifest(source_name)["splits"]
+    source_inputs = source.X if key == "cnn" else RandomForestBaseline.extract(source.X)
 
+    if target_name:
+        target = WindowSet.load(target_name)
+        target_splits = load_manifest(target_name)["splits"]
+        target_inputs = target.X if key == "cnn" else RandomForestBaseline.extract(target.X)
 
-RUNNERS = {"rf": ("random_forest", _rf_once), "cnn": ("cnn", _cnn_once)}
-
-
-# --------------------------------------------------------------------------- orchestration
-def run_model(key, source_name, target_name=None):
-    model_label, run_once = RUNNERS[key]
-    src = WindowSet.load(source_name)
-    manifest = load_manifest(source_name)
-    seeds = sorted(manifest["splits"].keys(), key=int)
-
-    tgt = tgt_manifest = None
-    if target_name and available(target_name):
-        tgt = WindowSet.load(target_name)
-        try:
-            tgt_manifest = load_manifest(target_name)
-        except FileNotFoundError:
-            tgt_manifest = None
-            Log.step(f"target '{target_name}' split manifest not found — "
-                     f"evaluating cross-dataset on ALL target participants")
-    elif target_name:
-        Log.step(f"target '{target_name}' not found — skipping cross-dataset")
-
-    # device note for the CNN
-    if key == "cnn":
-        import torch
-        dev = "GPU (cuda)" if torch.cuda.is_available() else "CPU"
-        Log.step(f"CNN training device: {dev}")
-    else:
-        Log.step("Random Forest training device: CPU")
-
+    results_path = run_dir / "results.xlsx"
     conditions = {"in_domain": [], "unseen_subject": [], "cross_dataset": []}
 
-    for seed in seeds:
-        s = manifest["splits"][seed]
-        tr_mask = src.mask_for_participants(s["train"])
-        val_mask = src.mask_for_participants(s["val"])
-        test_mask = src.mask_for_participants(s["test"])
+    for seed in sorted(source_splits, key=int):
+        split = source_splits[seed]
+        train = source.mask_for_participants(split["train"])
+        artifact_dir = run_dir / "models" / source_name / model_label / seed
+        model, standardizer = train_and_save(
+            key, source_inputs[train], source.y[train], int(seed), artifact_dir, split
+        )
 
-        m_in = run_once(src, tr_mask, val_mask, int(seed))
-        Log.seed(model_label, "in_domain", seed, m_in)
-        conditions["in_domain"].append(m_in)
-        append_result(model_label, source_name, None, "in_domain", seed, m_in)
+        evaluation_sets = [
+            ("in_domain", None, source_inputs, source.y, source.mask_for_participants(split["val"])),
+            ("unseen_subject", None, source_inputs, source.y, source.mask_for_participants(split["test"])),
+        ]
+        seed_results = {}
+        if target_name:
+            target_test = target_splits[seed]["test"]
+            test = target.mask_for_participants(target_test)
+            evaluation_sets.append(("cross_dataset", target_name, target_inputs, target.y, test))
+            seed_results["target"] = target_name
+            seed_results["target_test_participants"] = target_test
 
-        m_un = run_once(src, tr_mask, test_mask, int(seed))
-        Log.seed(model_label, "unseen_subject", seed, m_un)
-        conditions["unseen_subject"].append(m_un)
-        append_result(model_label, source_name, None, "unseen_subject", seed, m_un)
+        for condition, evaluated_target, inputs, labels, mask in evaluation_sets:
+            predicted = model.predict(standardizer.transform(inputs[mask]))
+            metrics = compute_metrics(labels[mask], predicted)
+            Log.seed(model_label, condition, seed, metrics)
+            conditions[condition].append(metrics)
+            append_result(model_label, source_name, evaluated_target, condition, seed, metrics,
+                          path=results_path)
+            seed_results[condition] = metrics
 
-        if tgt is not None:
-            all_src = np.ones(len(src.y), dtype=bool)
-            if tgt_manifest is not None:
-                # spec-matched: evaluate on the target's per-seed held-out test participants
-                tgt_mask = tgt.mask_for_participants(tgt_manifest["splits"][seed]["test"])
-            else:
-                # fallback: no target manifest -> evaluate on ALL target participants
-                # (valid: the model never trains on any target data in this condition)
-                tgt_mask = np.ones(len(tgt.y), dtype=bool)
-            m_cx = run_once(src, all_src, None, int(seed), tgt=tgt, tgt_mask=tgt_mask)
-            Log.seed(model_label, "cross_dataset", seed, m_cx)
-            conditions["cross_dataset"].append(m_cx)
-            append_result(model_label, source_name, target_name, "cross_dataset", seed, m_cx)
+        (artifact_dir / "metrics.json").write_text(
+            json.dumps(seed_results, indent=2) + "\n", encoding="utf-8"
+        )
 
-    # aggregates
-    summary_rows = []
-    for cond, per_seed in conditions.items():
-        if not per_seed:
+    summary = []
+    for condition, results in conditions.items():
+        if not results:
             continue
-        agg = aggregate_over_seeds(per_seed)
-        append_aggregate(model_label, source_name, target_name, cond, agg)
-        summary_rows.append((model_label, cond, agg["accuracy_mean"], agg["accuracy_std"],
-                             agg["macro_f1_mean"], agg["macro_f1_std"]))
-    return summary_rows
+        aggregate = aggregate_over_seeds(results)
+        evaluated_target = target_name if condition == "cross_dataset" else None
+        append_aggregate(model_label, source_name, evaluated_target, condition, aggregate,
+                         path=results_path)
+        summary.append((model_label, condition, aggregate["accuracy_mean"], aggregate["accuracy_std"],
+                        aggregate["macro_f1_mean"], aggregate["macro_f1_std"]))
+    return summary
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["rf", "cnn", "both"], default="both")
-    ap.add_argument("--source", default=DATASET_NAME)
-    ap.add_argument("--target", default=None,
-                    help="target dataset for cross-dataset (e.g. uci); runs if its npz exists")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=["rf", "cnn", "both"], default="both")
+    parser.add_argument("--source", default=DATASET_NAME)
+    parser.add_argument("--target", help="dataset for cross-dataset evaluation")
+    parser.add_argument("--run-dir", type=Path, default=OUTPUT_DIR,
+                        help="directory for the results workbook and model artifacts")
+    args = parser.parse_args()
 
     keys = ["rf", "cnn"] if args.model == "both" else [args.model]
     all_rows = []
     for key in keys:
-        Log.section(f"Step 1 Baseline: {RUNNERS[key][0]}  (source={args.source})")
-        all_rows += run_model(key, args.source, args.target)
+        Log.section(f"Step 1 Baseline: {MODEL_NAMES[key]} (source={args.source})")
+        all_rows.extend(run_model(key, args.source, args.target, args.run_dir))
 
-    Log.section("FINAL SUMMARY")
     Log.summary_table(all_rows)
-    print(f"\n  Results written to: {RESULTS_XLSX}")
+    print(f"Results written to: {args.run_dir / 'results.xlsx'}")
 
 
 if __name__ == "__main__":

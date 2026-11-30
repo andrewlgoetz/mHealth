@@ -1,0 +1,7 @@
+model,condition,Walking,Upstairs,Downstairs,Sitting,Standing
+random_forest,in_domain,0.8292,0.4670,0.3859,0.9263,0.9676
+random_forest,unseen_subject,0.8215,0.5495,0.5061,0.7696,0.8957
+random_forest,cross_dataset,0.3579,0.5697,0.1499,0.6110,0.0014
+cnn,in_domain,0.8686,0.6333,0.6231,0.7007,0.9206
+cnn,unseen_subject,0.8939,0.7150,0.7297,0.8162,0.8665
+cnn,cross_dataset,0.0000,0.3549,0.3224,0.3936,0.0375
