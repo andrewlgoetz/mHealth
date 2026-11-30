@@ -1,0 +1,6 @@
+true\pred,Walking,Upstairs,Downstairs,Sitting,Standing
+Walking,0.2739,0.5648,0.0964,0.0648,0.0000
+Upstairs,0.0787,0.8869,0.0000,0.0344,0.0000
+Downstairs,0.2236,0.6263,0.1012,0.0489,0.0000
+Sitting,0.0000,0.0000,0.0000,0.9823,0.0177
+Standing,0.0000,0.0000,0.0000,0.9993,0.0007

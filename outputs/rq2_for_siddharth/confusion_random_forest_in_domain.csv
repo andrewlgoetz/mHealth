@@ -1,0 +1,6 @@
+true\pred,Walking,Upstairs,Downstairs,Sitting,Standing
+Walking,1572,270,175,0,0
+Upstairs,86,221,47,0,1
+Downstairs,111,86,127,0,0
+Sitting,0,3,1,111,11
+Standing,0,0,0,0,164
