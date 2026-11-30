@@ -1,0 +1,17 @@
+Implement the experiments using the shared preprocessing specification and saved participant splits.
+
+- **RQ1 — Generalization:** Train Random Forest and 1D CNN baselines. Compare within-dataset performance on unseen participants with cross-dataset performance in both directions: UCI → WISDM and WISDM → UCI.
+- **RQ2 — Activity-level errors:** Compare per-activity F1 and confusion matrices to identify which activities deteriorate most. Treat synthetic perturbations as separate sensitivity experiments.
+- **RQ3 — Adaptation:** Compare each unadapted model against normalization, RF–CORAL, or CNN final-layer fine-tuning. Test fine-tuning budgets of **1, 5, 10, 20, and 50 non-overlapping windows per activity**, with three sampling repetitions and nested budgets.
+
+**Shared implementation requirements:**
+
+- Use identical target-test participants for baseline and adaptation comparisons.
+- Report accuracy, macro F1, and per-class F1; summarize results across the five saved participant splits.
+- Save source-trained models, normalization statistics, model settings, and RF feature names/order.
+- Give the CNN a clearly accessible final layer, named `classifier`, so RQ3 can freeze all other parameters.
+- Provide shared model-loading and prediction functions.
+- Retain source-training features and labels for retraining the RF after CORAL alignment.
+- Keep target-test data excluded from training, adaptation, and model selection.
+
+Shubham implements RQ1/RQ2; Andrew implements RQ3. Deliver one working source-trained model early so adaptation development can proceed before baseline analysis is complete.
