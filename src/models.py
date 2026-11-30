@@ -6,13 +6,10 @@ runner can treat them the same way. Normalization is handled by the caller (fit 
 source-train only) before data reaches these models.
 """
 from __future__ import annotations
-import json
-import joblib
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 
 from config import N_CLASSES
-from src.evaluation import ChannelStandardizer, FeatureStandardizer
 from src.features import features_for_windows
 
 # PyTorch is only needed for the CNN; import lazily so RF-only runs don't require it.
@@ -56,11 +53,11 @@ class CNN1D(nn.Module):
             nn.Conv1d(64, 64, kernel_size=3, padding=1), nn.ReLU(), nn.BatchNorm1d(64),
             nn.AdaptiveAvgPool1d(1),
         )
-        self.classifier = nn.Linear(64, n_classes)
+        self.head = nn.Linear(64, n_classes)
 
     def forward(self, x):
         z = self.net(x).squeeze(-1)
-        return self.classifier(z)
+        return self.head(z)
 
 
 class CNNBaseline:
@@ -110,30 +107,3 @@ class CNNBaseline:
         Xt = self._to_tensor(X).to(self.device)
         logits = self.model(Xt)
         return logits.argmax(dim=1).cpu().numpy()
-
-
-def load_baseline(artifact_dir):
-    """Restore a source-trained model and its fitted normalization."""
-    details = json.loads((artifact_dir / "training.json").read_text(encoding="utf-8"))
-    if "feature_order" in details:
-        model = RandomForestBaseline(random_state=details["seed"])
-        model.clf = joblib.load(artifact_dir / "model.joblib")
-        standardizer = FeatureStandardizer()
-        dtype = np.float64
-    else:
-        model = CNNBaseline(seed=details["seed"], **details["settings"])
-        model.model = CNN1D().to(model.device)
-        weights = torch.load(artifact_dir / "model.pt", map_location=model.device, weights_only=True)
-        model.model.load_state_dict(weights)
-        model.model.eval()
-        standardizer = ChannelStandardizer()
-        dtype = np.float32
-    standardizer.mean_ = np.array(details["mean"], dtype=dtype)
-    standardizer.std_ = np.array(details["std"], dtype=dtype)
-    return model, standardizer
-
-
-def predict_windows(model, standardizer, windows):
-    """Predict from raw (N, 100, 3) windows with a fitted standardizer."""
-    inputs = model.extract(windows) if isinstance(model, RandomForestBaseline) else windows
-    return model.predict(standardizer.transform(inputs))

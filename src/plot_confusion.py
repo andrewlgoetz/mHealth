@@ -9,7 +9,6 @@ Run:  .venv/bin/python -m src.plot_confusion
 """
 from __future__ import annotations
 from pathlib import Path
-import argparse
 import csv
 import numpy as np
 import matplotlib
@@ -18,6 +17,8 @@ import matplotlib.pyplot as plt
 
 from config import OUTPUT_DIR, ID_TO_LABEL, N_CLASSES
 
+RQ2 = OUTPUT_DIR / "rq2_for_siddharth"
+FIG = OUTPUT_DIR / "figures"
 ACTIVITIES = [ID_TO_LABEL[i] for i in range(N_CLASSES)]
 
 MODELS = ["random_forest", "cnn"]
@@ -27,8 +28,8 @@ COND_LABEL = {"in_domain": "In-domain", "unseen_subject": "Unseen-subject",
               "cross_dataset": "Cross-dataset (WISDM->UCI)"}
 
 
-def _read_norm(model, cond, rq2):
-    path = rq2 / f"confusion_{model}_{cond}_normalized.csv"
+def _read_norm(model, cond):
+    path = RQ2 / f"confusion_{model}_{cond}_normalized.csv"
     if not path.exists():
         return None
     mat = []
@@ -55,23 +56,20 @@ def _draw(ax, cm, title):
     return im
 
 
-def main(run_dir=OUTPUT_DIR, source="wisdm", target="uci"):
-    rq2 = run_dir / "rq2_for_siddharth"
-    figure_dir = run_dir / "figures"
-    condition_label = dict(COND_LABEL, cross_dataset=f"Cross-dataset ({source.upper()}->{target.upper()})")
-    figure_dir.mkdir(parents=True, exist_ok=True)
+def main():
+    FIG.mkdir(parents=True, exist_ok=True)
 
     # individual PNGs
     for model in MODELS:
         for cond in CONDS:
-            cm = _read_norm(model, cond, rq2)
+            cm = _read_norm(model, cond)
             if cm is None:
                 continue
             fig, ax = plt.subplots(figsize=(4, 3.4))
-            im = _draw(ax, cm, f"{MODEL_LABEL[model]} - {condition_label[cond]}")
+            im = _draw(ax, cm, f"{MODEL_LABEL[model]} - {COND_LABEL[cond]}")
             fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04, label="Recall")
             fig.tight_layout()
-            out = figure_dir / f"cm_{model}_{cond}.png"
+            out = FIG / f"cm_{model}_{cond}.png"
             fig.savefig(out, dpi=150, bbox_inches="tight")
             plt.close(fig)
             print(f"  saved {out.name}")
@@ -81,25 +79,20 @@ def main(run_dir=OUTPUT_DIR, source="wisdm", target="uci"):
     last_im = None
     for r, model in enumerate(MODELS):
         for c, cond in enumerate(CONDS):
-            cm = _read_norm(model, cond, rq2)
+            cm = _read_norm(model, cond)
             ax = axes[r][c]
             if cm is None:
                 ax.axis("off"); continue
-            last_im = _draw(ax, cm, f"{MODEL_LABEL[model]} - {condition_label[cond]}")
+            last_im = _draw(ax, cm, f"{MODEL_LABEL[model]} - {COND_LABEL[cond]}")
     fig.suptitle("Figure 1. Confusion matrices (recall per true class), "
-                 f"{source.upper()} baselines across conditions", fontsize=12)
+                 "WISDM baselines across conditions", fontsize=12)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
-    grid_out = figure_dir / "figure1_confusion_grid.png"
+    grid_out = FIG / "figure1_confusion_grid.png"
     fig.savefig(grid_out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"  saved {grid_out.name}")
-    print(f"\nFigures in: {figure_dir}")
+    print(f"\nFigures in: {FIG}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=OUTPUT_DIR)
-    parser.add_argument("--source", default="wisdm")
-    parser.add_argument("--target", default="uci")
-    args = parser.parse_args()
-    main(args.run_dir, args.source, args.target)
+    main()

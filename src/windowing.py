@@ -20,8 +20,8 @@ def window_segments(segments):
     Returns a dict of arrays with matching row order:
         X             float32 (N, WINDOW_LEN, 3)
         y             int64   (N,)
-        participant_id str     (N,)
-        segment_id    str      (N,)
+        participant_id object/str (N,)
+        segment_id    object/str (N,)
         start_sample  int64   (N,)
     """
     X, y, pid, sid, start = [], [], [], [], []
@@ -44,8 +44,8 @@ def window_segments(segments):
     return {
         "X": np.stack(X).astype(np.float32),
         "y": np.asarray(y, dtype=np.int64),
-        "participant_id": np.asarray(pid, dtype=str),
-        "segment_id": np.asarray(sid, dtype=str),
+        "participant_id": np.asarray(pid, dtype=object),
+        "segment_id": np.asarray(sid, dtype=object),
         "start_sample": np.asarray(start, dtype=np.int64),
     }
 
