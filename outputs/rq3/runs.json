@@ -1,0 +1,10805 @@
+{
+  "coral_ridge": 1.0,
+  "runs": [
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.09219380888290714,
+      "macro_f1": 0.07324620249191852,
+      "per_class_f1": {
+        "Walking": 0.03333333333333333,
+        "Upstairs": 0.12955465587044535,
+        "Downstairs": 0.16458333333333333,
+        "Sitting": 0.03875968992248062,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          209,
+          550,
+          169,
+          0
+        ],
+        [
+          0,
+          32,
+          83,
+          127,
+          0
+        ],
+        [
+          0,
+          11,
+          79,
+          158,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          39,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.18775235531628534,
+      "macro_f1": 0.1592812681039799,
+      "per_class_f1": {
+        "Walking": 0.3148301574150787,
+        "Upstairs": 0.13095238095238096,
+        "Downstairs": 0.1076388888888889,
+        "Sitting": 0.03383458646616541,
+        "Standing": 0.20915032679738563
+      },
+      "confusion": [
+        [
+          190,
+          207,
+          255,
+          285,
+          7
+        ],
+        [
+          23,
+          33,
+          42,
+          93,
+          51
+        ],
+        [
+          50,
+          22,
+          31,
+          109,
+          36
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          16
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.12045760430686406,
+      "macro_f1": 0.15219862064686965,
+      "per_class_f1": {
+        "Walking": 0.16111111111111112,
+        "Upstairs": 0.06598984771573604,
+        "Downstairs": 0.11547911547911548,
+        "Sitting": 0.03185840707964602,
+        "Standing": 0.3865546218487395
+      },
+      "confusion": [
+        [
+          87,
+          112,
+          453,
+          292,
+          0
+        ],
+        [
+          21,
+          13,
+          66,
+          114,
+          28
+        ],
+        [
+          28,
+          27,
+          47,
+          121,
+          25
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          23
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.17765814266487215,
+      "macro_f1": 0.1150585479500773,
+      "per_class_f1": {
+        "Walking": 0.05960945529290853,
+        "Upstairs": 0.2967741935483871,
+        "Downstairs": 0.09090909090909091,
+        "Sitting": 0.128,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          29,
+          692,
+          157,
+          66,
+          0
+        ],
+        [
+          0,
+          207,
+          15,
+          20,
+          0
+        ],
+        [
+          0,
+          213,
+          20,
+          15,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.24697173620457605,
+      "macro_f1": 0.20790793251652168,
+      "per_class_f1": {
+        "Walking": 0.32673267326732675,
+        "Upstairs": 0.284077892325315,
+        "Downstairs": 0.11231884057971014,
+        "Sitting": 0.023076923076923078,
+        "Standing": 0.29333333333333333
+      },
+      "confusion": [
+        [
+          198,
+          385,
+          261,
+          100,
+          0
+        ],
+        [
+          41,
+          124,
+          12,
+          46,
+          19
+        ],
+        [
+          28,
+          89,
+          31,
+          97,
+          3
+        ],
+        [
+          1,
+          6,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          27,
+          0,
+          1,
+          11
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.22611036339165544,
+      "macro_f1": 0.13340956792193398,
+      "per_class_f1": {
+        "Walking": 0.21791320406278855,
+        "Upstairs": 0.01593625498007968,
+        "Downstairs": 0.2793522267206478,
+        "Sitting": 0.15384615384615385,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          118,
+          6,
+          799,
+          21,
+          0
+        ],
+        [
+          6,
+          2,
+          191,
+          43,
+          0
+        ],
+        [
+          14,
+          0,
+          207,
+          27,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          35,
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.18236877523553163,
+      "macro_f1": 0.31116780005496175,
+      "per_class_f1": {
+        "Walking": 0.21256931608133087,
+        "Upstairs": 0.13730569948186527,
+        "Downstairs": 0.18876941457586618,
+        "Sitting": 0.9230769230769231,
+        "Standing": 0.09411764705882353
+      },
+      "confusion": [
+        [
+          115,
+          416,
+          406,
+          0,
+          7
+        ],
+        [
+          7,
+          53,
+          83,
+          0,
+          99
+        ],
+        [
+          16,
+          54,
+          79,
+          1,
+          98
+        ],
+        [
+          0,
+          1,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          6,
+          21,
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.23755047106325708,
+      "macro_f1": 0.2865314791569466,
+      "per_class_f1": {
+        "Walking": 0.1614785992217899,
+        "Upstairs": 0.34679334916864607,
+        "Downstairs": 0.11327433628318584,
+        "Sitting": 0.6111111111111112,
+        "Standing": 0.2
+      },
+      "confusion": [
+        [
+          83,
+          559,
+          269,
+          10,
+          23
+        ],
+        [
+          0,
+          219,
+          16,
+          1,
+          6
+        ],
+        [
+          1,
+          212,
+          32,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          2
+        ],
+        [
+          0,
+          31,
+          0,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.2173620457604307,
+      "macro_f1": 0.22379947393763483,
+      "per_class_f1": {
+        "Walking": 0.12807881773399016,
+        "Upstairs": 0.3247863247863248,
+        "Downstairs": 0.06265060240963856,
+        "Sitting": 0.45454545454545453,
+        "Standing": 0.14893617021276595
+      },
+      "confusion": [
+        [
+          65,
+          674,
+          151,
+          18,
+          36
+        ],
+        [
+          2,
+          228,
+          3,
+          1,
+          8
+        ],
+        [
+          4,
+          227,
+          13,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          10,
+          2
+        ],
+        [
+          0,
+          32,
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.27052489905787347,
+      "macro_f1": 0.32665800416653135,
+      "per_class_f1": {
+        "Walking": 0.308191403081914,
+        "Upstairs": 0.2982601491300746,
+        "Downstairs": 0.081145584725537,
+        "Sitting": 0.8333333333333334,
+        "Standing": 0.11235955056179775
+      },
+      "confusion": [
+        [
+          190,
+          573,
+          151,
+          0,
+          30
+        ],
+        [
+          48,
+          180,
+          3,
+          0,
+          11
+        ],
+        [
+          33,
+          195,
+          17,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          10,
+          2
+        ],
+        [
+          18,
+          16,
+          0,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.09757738896366083,
+      "macro_f1": 0.09610372026755769,
+      "per_class_f1": {
+        "Walking": 0.0671414038657172,
+        "Upstairs": 0.10215053763440861,
+        "Downstairs": 0.15789473684210525,
+        "Sitting": 0.09815950920245399,
+        "Standing": 0.05517241379310345
+      },
+      "confusion": [
+        [
+          33,
+          98,
+          506,
+          76,
+          231
+        ],
+        [
+          1,
+          19,
+          51,
+          34,
+          137
+        ],
+        [
+          0,
+          11,
+          69,
+          11,
+          157
+        ],
+        [
+          3,
+          2,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          21,
+          16
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.22543741588156124,
+      "macro_f1": 0.33050269432346646,
+      "per_class_f1": {
+        "Walking": 0.20373831775700935,
+        "Upstairs": 0.28421052631578947,
+        "Downstairs": 0.16830294530154277,
+        "Sitting": 0.8,
+        "Standing": 0.19626168224299065
+      },
+      "confusion": [
+        [
+          109,
+          397,
+          331,
+          0,
+          107
+        ],
+        [
+          5,
+          135,
+          69,
+          0,
+          33
+        ],
+        [
+          12,
+          163,
+          60,
+          1,
+          12
+        ],
+        [
+          0,
+          1,
+          0,
+          10,
+          2
+        ],
+        [
+          0,
+          12,
+          5,
+          1,
+          21
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.22476446837146702,
+      "macro_f1": 0.33327453770490717,
+      "per_class_f1": {
+        "Walking": 0.15976900866217517,
+        "Upstairs": 0.33848953594176523,
+        "Downstairs": 0.10897435897435898,
+        "Sitting": 0.8333333333333334,
+        "Standing": 0.22580645161290322
+      },
+      "confusion": [
+        [
+          83,
+          462,
+          322,
+          0,
+          77
+        ],
+        [
+          4,
+          186,
+          20,
+          0,
+          32
+        ],
+        [
+          8,
+          190,
+          34,
+          1,
+          15
+        ],
+        [
+          0,
+          1,
+          0,
+          10,
+          2
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          21
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.2126514131897712,
+      "macro_f1": 0.31812646632708813,
+      "per_class_f1": {
+        "Walking": 0.15458937198067632,
+        "Upstairs": 0.2933597621407334,
+        "Downstairs": 0.14307004470938897,
+        "Sitting": 0.7272727272727273,
+        "Standing": 0.2723404255319149
+      },
+      "confusion": [
+        [
+          80,
+          429,
+          334,
+          0,
+          101
+        ],
+        [
+          4,
+          148,
+          41,
+          0,
+          49
+        ],
+        [
+          7,
+          182,
+          48,
+          1,
+          10
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          4
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          32
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.2193808882907133,
+      "macro_f1": 0.3139385223786936,
+      "per_class_f1": {
+        "Walking": 0.1513094083414161,
+        "Upstairs": 0.3235294117647059,
+        "Downstairs": 0.08856088560885608,
+        "Sitting": 0.782608695652174,
+        "Standing": 0.2236842105263158
+      },
+      "confusion": [
+        [
+          78,
+          551,
+          252,
+          0,
+          63
+        ],
+        [
+          2,
+          198,
+          18,
+          0,
+          24
+        ],
+        [
+          7,
+          210,
+          24,
+          1,
+          6
+        ],
+        [
+          0,
+          1,
+          0,
+          9,
+          3
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          17
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.2853297442799462,
+      "macro_f1": 0.2543053977353248,
+      "per_class_f1": {
+        "Walking": 0.2896790980052038,
+        "Upstairs": 0.23790849673202613,
+        "Downstairs": 0.32727272727272727,
+        "Sitting": 0.375,
+        "Standing": 0.041666666666666664
+      },
+      "confusion": [
+        [
+          167,
+          338,
+          439,
+          0,
+          0
+        ],
+        [
+          21,
+          91,
+          130,
+          0,
+          0
+        ],
+        [
+          21,
+          65,
+          162,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          3,
+          8
+        ],
+        [
+          0,
+          27,
+          11,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.19380888290713325,
+      "macro_f1": 0.2939339851403886,
+      "per_class_f1": {
+        "Walking": 0.19288389513108614,
+        "Upstairs": 0.13861386138613863,
+        "Downstairs": 0.25760286225402507,
+        "Sitting": 0.6875,
+        "Standing": 0.19306930693069307
+      },
+      "confusion": [
+        [
+          103,
+          518,
+          212,
+          0,
+          111
+        ],
+        [
+          7,
+          63,
+          27,
+          7,
+          138
+        ],
+        [
+          14,
+          86,
+          72,
+          1,
+          75
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.17092866756393002,
+      "macro_f1": 0.2583754644314335,
+      "per_class_f1": {
+        "Walking": 0.09090909090909091,
+        "Upstairs": 0.18641390205371247,
+        "Downstairs": 0.20398009950248755,
+        "Sitting": 0.5238095238095238,
+        "Standing": 0.2867647058823529
+      },
+      "confusion": [
+        [
+          45,
+          757,
+          101,
+          17,
+          24
+        ],
+        [
+          0,
+          118,
+          12,
+          0,
+          112
+        ],
+        [
+          1,
+          149,
+          41,
+          1,
+          56
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          39
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.19851951547779273,
+      "macro_f1": 0.2846610540887598,
+      "per_class_f1": {
+        "Walking": 0.11496531219028741,
+        "Upstairs": 0.2725099601593626,
+        "Downstairs": 0.09643605870020965,
+        "Sitting": 0.6060606060606061,
+        "Standing": 0.3333333333333333
+      },
+      "confusion": [
+        [
+          58,
+          626,
+          173,
+          9,
+          78
+        ],
+        [
+          1,
+          171,
+          33,
+          0,
+          37
+        ],
+        [
+          6,
+          210,
+          23,
+          1,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          3
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          33
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.24024226110363392,
+      "macro_f1": 0.33870090106618117,
+      "per_class_f1": {
+        "Walking": 0.19172932330827067,
+        "Upstairs": 0.3139622641509434,
+        "Downstairs": 0.07052896725440806,
+        "Sitting": 0.8333333333333334,
+        "Standing": 0.2839506172839506
+      },
+      "confusion": [
+        [
+          102,
+          645,
+          130,
+          0,
+          67
+        ],
+        [
+          4,
+          208,
+          5,
+          0,
+          25
+        ],
+        [
+          14,
+          213,
+          14,
+          1,
+          6
+        ],
+        [
+          0,
+          1,
+          0,
+          10,
+          2
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.17795484727755645,
+      "macro_f1": 0.10954645583397822,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.30499675535366644,
+        "Downstairs": 0.13114754098360656,
+        "Sitting": 0.11158798283261803,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          859,
+          24,
+          25,
+          0
+        ],
+        [
+          0,
+          235,
+          16,
+          64,
+          0
+        ],
+        [
+          0,
+          132,
+          20,
+          93,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3598937583001328,
+      "macro_f1": 0.1928875036099347,
+      "per_class_f1": {
+        "Walking": 0.6474916387959866,
+        "Upstairs": 0.09975062344139651,
+        "Downstairs": 0.12339331619537275,
+        "Sitting": 0.08058608058608059,
+        "Standing": 0.013215859030837005
+      },
+      "confusion": [
+        [
+          484,
+          49,
+          108,
+          147,
+          120
+        ],
+        [
+          48,
+          20,
+          12,
+          51,
+          184
+        ],
+        [
+          55,
+          17,
+          24,
+          29,
+          120
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          3
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.23041168658698538,
+      "macro_f1": 0.14534316249245752,
+      "per_class_f1": {
+        "Walking": 0.4409199048374306,
+        "Upstairs": 0.11891891891891893,
+        "Downstairs": 0.08456659619450317,
+        "Sitting": 0.04701627486437613,
+        "Standing": 0.03529411764705882
+      },
+      "confusion": [
+        [
+          278,
+          181,
+          177,
+          240,
+          32
+        ],
+        [
+          26,
+          33,
+          31,
+          162,
+          63
+        ],
+        [
+          49,
+          26,
+          20,
+          103,
+          47
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          3
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.22576361221779548,
+      "macro_f1": 0.2623770985543292,
+      "per_class_f1": {
+        "Walking": 0.023939064200217627,
+        "Upstairs": 0.35044642857142855,
+        "Downstairs": 0.0,
+        "Sitting": 0.9375,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          11,
+          897,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          314,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          245,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3459495351925631,
+      "macro_f1": 0.1580197185789177,
+      "per_class_f1": {
+        "Walking": 0.5679314565483476,
+        "Upstairs": 0.1318407960199005,
+        "Downstairs": 0.006993006993006993,
+        "Sitting": 0.0,
+        "Standing": 0.08333333333333333
+      },
+      "confusion": [
+        [
+          464,
+          369,
+          37,
+          38,
+          0
+        ],
+        [
+          149,
+          53,
+          3,
+          83,
+          27
+        ],
+        [
+          105,
+          65,
+          1,
+          61,
+          13
+        ],
+        [
+          8,
+          1,
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          1,
+          0,
+          19,
+          3
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.2158034528552457,
+      "macro_f1": 0.16628084951916194,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.3352337514253136,
+        "Downstairs": 0.0,
+        "Sitting": 0.46153846153846156,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          294,
+          1,
+          20,
+          0
+        ],
+        [
+          0,
+          235,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.21779548472775564,
+      "macro_f1": 0.17446478100258658,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.33769187038089826,
+        "Downstairs": 0.0,
+        "Sitting": 0.5,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          297,
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.22111553784860558,
+      "macro_f1": 0.18853712510414575,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.3420158550396376,
+        "Downstairs": 0.0,
+        "Sitting": 0.5660377358490566,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          302,
+          1,
+          12,
+          0
+        ],
+        [
+          0,
+          239,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.21779548472775564,
+      "macro_f1": 0.17309959957625037,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.3369379624359704,
+        "Downstairs": 0.0,
+        "Sitting": 0.4918032786885246,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          889,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          296,
+          1,
+          18,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.21845949535192563,
+      "macro_f1": 0.17492814316022506,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.3378839590443686,
+        "Downstairs": 0.0,
+        "Sitting": 0.5,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          889,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          297,
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.23041168658698538,
+      "macro_f1": 0.2668349302079952,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.35182072829131655,
+        "Downstairs": 0.008097165991902834,
+        "Sitting": 0.9375,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          891,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          314,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          244,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          21,
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.21779548472775564,
+      "macro_f1": 0.17446478100258658,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.33769187038089826,
+        "Downstairs": 0.0,
+        "Sitting": 0.5,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          297,
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.21912350597609562,
+      "macro_f1": 0.17829063963117892,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.33957978421351503,
+        "Downstairs": 0.0,
+        "Sitting": 0.5172413793103449,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          299,
+          1,
+          15,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.22244355909694555,
+      "macro_f1": 0.19807595148999507,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.34350282485875705,
+        "Downstairs": 0.0,
+        "Sitting": 0.6122448979591837,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          891,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          304,
+          1,
+          10,
+          0
+        ],
+        [
+          0,
+          240,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.21912350597609562,
+      "macro_f1": 0.17681204261468472,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.3388288800454804,
+        "Downstairs": 0.0,
+        "Sitting": 0.5084745762711864,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          889,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          298,
+          1,
+          16,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.21713147410358566,
+      "macro_f1": 0.1683761518074517,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.3363740022805017,
+        "Downstairs": 0.0,
+        "Sitting": 0.46875,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          889,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          295,
+          1,
+          19,
+          0
+        ],
+        [
+          0,
+          235,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.21646746347941567,
+      "macro_f1": 0.16936267984103975,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.3359908883826879,
+        "Downstairs": 0.0,
+        "Sitting": 0.47619047619047616,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          295,
+          1,
+          19,
+          0
+        ],
+        [
+          0,
+          236,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.21845949535192563,
+      "macro_f1": 0.17492814316022506,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.3378839590443686,
+        "Downstairs": 0.0,
+        "Sitting": 0.5,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          889,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          297,
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.21912350597609562,
+      "macro_f1": 0.17681204261468472,
+      "per_class_f1": {
+        "Walking": 0.036756756756756756,
+        "Upstairs": 0.3388288800454804,
+        "Downstairs": 0.0,
+        "Sitting": 0.5084745762711864,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          17,
+          889,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          298,
+          1,
+          16,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.21845949535192563,
+      "macro_f1": 0.17634859490791693,
+      "per_class_f1": {
+        "Walking": 0.03463203463203463,
+        "Upstairs": 0.3386363636363636,
+        "Downstairs": 0.0,
+        "Sitting": 0.5084745762711864,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          16,
+          890,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          298,
+          1,
+          16,
+          0
+        ],
+        [
+          0,
+          237,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.04032766225582861,
+      "macro_f1": 0.03980055691841207,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.04878048780487805,
+        "Downstairs": 0.1282442748091603,
+        "Sitting": 0.02197802197802198,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          1,
+          281,
+          606,
+          0
+        ],
+        [
+          0,
+          9,
+          77,
+          266,
+          0
+        ],
+        [
+          0,
+          7,
+          42,
+          206,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          77,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3440453686200378,
+      "macro_f1": 0.23249395061976416,
+      "per_class_f1": {
+        "Walking": 0.5710286913925823,
+        "Upstairs": 0.1324200913242009,
+        "Downstairs": 0.12558139534883722,
+        "Sitting": 0.02666666666666667,
+        "Standing": 0.30677290836653387
+      },
+      "confusion": [
+        [
+          408,
+          48,
+          147,
+          244,
+          41
+        ],
+        [
+          70,
+          29,
+          1,
+          64,
+          188
+        ],
+        [
+          63,
+          9,
+          27,
+          47,
+          109
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          77
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.19218651543793322,
+      "macro_f1": 0.17104375776525077,
+      "per_class_f1": {
+        "Walking": 0.3341946597760551,
+        "Upstairs": 0.2,
+        "Downstairs": 0.09157509157509157,
+        "Sitting": 0.03561643835616438,
+        "Standing": 0.19383259911894274
+      },
+      "confusion": [
+        [
+          194,
+          90,
+          253,
+          350,
+          1
+        ],
+        [
+          30,
+          51,
+          13,
+          168,
+          90
+        ],
+        [
+          49,
+          17,
+          25,
+          129,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          22
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.16509136735979837,
+      "macro_f1": 0.08627755354254814,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.06233766233766234,
+        "Downstairs": 0.28840494408475575,
+        "Sitting": 0.08064516129032258,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          273,
+          67,
+          0
+        ],
+        [
+          0,
+          1,
+          245,
+          9,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          35,
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3207309388783869,
+      "macro_f1": 0.21749448633250643,
+      "per_class_f1": {
+        "Walking": 0.4932795698924731,
+        "Upstairs": 0.166270783847981,
+        "Downstairs": 0.19220779220779222,
+        "Sitting": 0.0,
+        "Standing": 0.2357142857142857
+      },
+      "confusion": [
+        [
+          367,
+          0,
+          406,
+          102,
+          13
+        ],
+        [
+          153,
+          35,
+          33,
+          64,
+          67
+        ],
+        [
+          65,
+          5,
+          74,
+          21,
+          90
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          14,
+          2,
+          13,
+          33
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.17328292375551355,
+      "macro_f1": 0.1012198909414512,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.14215686274509803,
+        "Downstairs": 0.2893157262905162,
+        "Sitting": 0.07462686567164178,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          29,
+          249,
+          74,
+          0
+        ],
+        [
+          0,
+          4,
+          241,
+          10,
+          0
+        ],
+        [
+          0,
+          7,
+          2,
+          5,
+          1
+        ],
+        [
+          0,
+          16,
+          31,
+          30,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.1713925645872716,
+      "macro_f1": 0.09658497657906434,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.12468827930174564,
+        "Downstairs": 0.29244712990936556,
+        "Sitting": 0.06578947368421052,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          25,
+          246,
+          81,
+          0
+        ],
+        [
+          0,
+          2,
+          242,
+          11,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          16,
+          21,
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.1713925645872716,
+      "macro_f1": 0.09643652331328985,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.12468827930174564,
+        "Downstairs": 0.2929782082324455,
+        "Sitting": 0.06451612903225806,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          25,
+          243,
+          84,
+          0
+        ],
+        [
+          0,
+          2,
+          242,
+          11,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          16,
+          21,
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.16761184625078765,
+      "macro_f1": 0.09179956317853578,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.10632911392405063,
+        "Downstairs": 0.29055690072639223,
+        "Sitting": 0.062111801242236024,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          245,
+          86,
+          0
+        ],
+        [
+          0,
+          2,
+          240,
+          13,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          21,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08633634357742923,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2916160388821385,
+        "Sitting": 0.057803468208092484,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          241,
+          95,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08579506072007397,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.07731958762886598,
+        "Downstairs": 0.2914147521160822,
+        "Sitting": 0.060240963855421686,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          248,
+          89,
+          0
+        ],
+        [
+          0,
+          1,
+          241,
+          13,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.16824196597353497,
+      "macro_f1": 0.09226376469403749,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.10632911392405063,
+        "Downstairs": 0.29088714544357275,
+        "Sitting": 0.0641025641025641,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          247,
+          84,
+          0
+        ],
+        [
+          0,
+          2,
+          241,
+          12,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          23,
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08646857986782844,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2909090909090909,
+        "Sitting": 0.05917159763313609,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          245,
+          91,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08633634357742923,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2916160388821385,
+        "Sitting": 0.057803468208092484,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          241,
+          95,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08640077577659758,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2912621359223301,
+        "Sitting": 0.05847953216374269,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          243,
+          93,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.1632010081915564,
+      "macro_f1": 0.08529172019303134,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08205128205128205,
+        "Downstairs": 0.2936458975940777,
+        "Sitting": 0.050761421319796954,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          885,
+          3,
+          0
+        ],
+        [
+          0,
+          16,
+          222,
+          114,
+          0
+        ],
+        [
+          0,
+          2,
+          238,
+          15,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          18,
+          45,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.16698172652804033,
+      "macro_f1": 0.09084509128191026,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.10632911392405063,
+        "Downstairs": 0.29325153374233126,
+        "Sitting": 0.0546448087431694,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          21,
+          226,
+          105,
+          0
+        ],
+        [
+          0,
+          2,
+          239,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08630535764692801,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2917933130699088,
+        "Sitting": 0.05747126436781609,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          240,
+          96,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08633634357742923,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2916160388821385,
+        "Sitting": 0.057803468208092484,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          241,
+          95,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.16446124763705103,
+      "macro_f1": 0.08633634357742923,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.08226221079691516,
+        "Downstairs": 0.2916160388821385,
+        "Sitting": 0.057803468208092484,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          888,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          241,
+          95,
+          0
+        ],
+        [
+          0,
+          1,
+          240,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          3,
+          5,
+          1
+        ],
+        [
+          0,
+          14,
+          19,
+          44,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.06354916067146282,
+      "macro_f1": 0.049520439115990175,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.12209302325581395,
+        "Downstairs": 0.08637873754152824,
+        "Sitting": 0.0391304347826087,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          947,
+          58,
+          117,
+          0
+        ],
+        [
+          0,
+          84,
+          27,
+          146,
+          0
+        ],
+        [
+          0,
+          88,
+          13,
+          102,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          71,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.16486810551558753,
+      "macro_f1": 0.1599213928021469,
+      "per_class_f1": {
+        "Walking": 0.2545989698307579,
+        "Upstairs": 0.14107883817427386,
+        "Downstairs": 0.052770448548812667,
+        "Sitting": 0.0025348542458808617,
+        "Standing": 0.3486238532110092
+      },
+      "confusion": [
+        [
+          173,
+          168,
+          137,
+          589,
+          55
+        ],
+        [
+          21,
+          34,
+          29,
+          89,
+          84
+        ],
+        [
+          43,
+          23,
+          10,
+          81,
+          46
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          57
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.13908872901678657,
+      "macro_f1": 0.20004885953703272,
+      "per_class_f1": {
+        "Walking": 0.18865030674846625,
+        "Upstairs": 0.19962335216572505,
+        "Downstairs": 0.05670103092783505,
+        "Sitting": 0.00625,
+        "Standing": 0.5490196078431373
+      },
+      "confusion": [
+        [
+          123,
+          191,
+          158,
+          643,
+          7
+        ],
+        [
+          25,
+          53,
+          16,
+          146,
+          17
+        ],
+        [
+          34,
+          30,
+          11,
+          124,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          29,
+          42
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.16007194244604317,
+      "macro_f1": 0.16204120242959275,
+      "per_class_f1": {
+        "Walking": 0.001771479185119575,
+        "Upstairs": 0.268370607028754,
+        "Downstairs": 0.02843601895734597,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          252,
+          5,
+          0,
+          0
+        ],
+        [
+          6,
+          194,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.4490407673860911,
+      "macro_f1": 0.2876691295509081,
+      "per_class_f1": {
+        "Walking": 0.647812166488794,
+        "Upstairs": 0.18636363636363637,
+        "Downstairs": 0.03508771929824561,
+        "Sitting": 0.06666666666666667,
+        "Standing": 0.5024154589371981
+      },
+      "confusion": [
+        [
+          607,
+          453,
+          53,
+          9,
+          0
+        ],
+        [
+          67,
+          82,
+          10,
+          47,
+          51
+        ],
+        [
+          71,
+          80,
+          5,
+          14,
+          33
+        ],
+        [
+          0,
+          8,
+          4,
+          3,
+          0
+        ],
+        [
+          7,
+          0,
+          10,
+          2,
+          52
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.16007194244604317,
+      "macro_f1": 0.17702780201146182,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.028169014084507043,
+        "Sitting": 0.5365853658536586,
+        "Standing": 0.05194805194805195
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          193,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          15,
+          2
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.15827338129496402,
+      "macro_f1": 0.1597861689535291,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.018867924528301886,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          193,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.15827338129496402,
+      "macro_f1": 0.1597861689535291,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.018867924528301886,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          193,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.15827338129496402,
+      "macro_f1": 0.1597861689535291,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.018867924528301886,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          193,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.15947242206235013,
+      "macro_f1": 0.16351799216649582,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26680896478121663,
+        "Downstairs": 0.037383177570093455,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          192,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.15767386091127097,
+      "macro_f1": 0.15790800621629794,
+      "per_class_f1": {
+        "Walking": 0.0017667844522968198,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.009478672985781991,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          9,
+          193,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.1606714628297362,
+      "macro_f1": 0.17889909433148907,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26680896478121663,
+        "Downstairs": 0.037383177570093455,
+        "Sitting": 0.5365853658536586,
+        "Standing": 0.05194805194805195
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          192,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          15,
+          2
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.15827338129496402,
+      "macro_f1": 0.1597861689535291,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.018867924528301886,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          193,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.15827338129496402,
+      "macro_f1": 0.1597861689535291,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.018867924528301886,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          193,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.15827338129496402,
+      "macro_f1": 0.1597861689535291,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.018867924528301886,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          193,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.15887290167865709,
+      "macro_f1": 0.16164669984646857,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.028169014084507043,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          193,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.15887290167865709,
+      "macro_f1": 0.16164669984646857,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26666666666666666,
+        "Downstairs": 0.028169014084507043,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          193,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.15887290167865709,
+      "macro_f1": 0.16167484648768013,
+      "per_class_f1": {
+        "Walking": 0.0017683465959328027,
+        "Upstairs": 0.26680896478121663,
+        "Downstairs": 0.028169014084507043,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          192,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.15947242206235013,
+      "macro_f1": 0.16351799216649582,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26680896478121663,
+        "Downstairs": 0.037383177570093455,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          192,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.15947242206235013,
+      "macro_f1": 0.16351799216649582,
+      "per_class_f1": {
+        "Walking": 0.0017699115044247787,
+        "Upstairs": 0.26680896478121663,
+        "Downstairs": 0.037383177570093455,
+        "Sitting": 0.5116279069767442,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          1121,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          250,
+          7,
+          0,
+          0
+        ],
+        [
+          7,
+          192,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          4
+        ],
+        [
+          0,
+          54,
+          0,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.146606914212548,
+      "macro_f1": 0.10733691838347725,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.26322418136020154,
+        "Downstairs": 0.02346041055718475,
+        "Sitting": 0.25,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          912,
+          100,
+          0,
+          0
+        ],
+        [
+          0,
+          209,
+          15,
+          33,
+          0
+        ],
+        [
+          0,
+          210,
+          4,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          55,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.31049935979513443,
+      "macro_f1": 0.2093877200398488,
+      "per_class_f1": {
+        "Walking": 0.5131578947368421,
+        "Upstairs": 0.1545253863134658,
+        "Downstairs": 0.07092198581560284,
+        "Sitting": 0.058333333333333334,
+        "Standing": 0.25
+      },
+      "confusion": [
+        [
+          390,
+          149,
+          160,
+          246,
+          67
+        ],
+        [
+          27,
+          35,
+          26,
+          127,
+          42
+        ],
+        [
+          91,
+          12,
+          15,
+          53,
+          51
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          24,
+          31
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.1850192061459667,
+      "macro_f1": 0.1762644329780431,
+      "per_class_f1": {
+        "Walking": 0.3047177107501933,
+        "Upstairs": 0.11748633879781421,
+        "Downstairs": 0.0954653937947494,
+        "Sitting": 0.04786324786324787,
+        "Standing": 0.3157894736842105
+      },
+      "confusion": [
+        [
+          197,
+          408,
+          140,
+          264,
+          3
+        ],
+        [
+          13,
+          43,
+          37,
+          155,
+          9
+        ],
+        [
+          71,
+          24,
+          20,
+          96,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          15
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.09346991037131883,
+      "macro_f1": 0.07388842555624563,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.052307692307692305,
+        "Downstairs": 0.26528258362168394,
+        "Sitting": 0.05185185185185185,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          359,
+          381,
+          272,
+          0
+        ],
+        [
+          0,
+          17,
+          134,
+          106,
+          0
+        ],
+        [
+          0,
+          17,
+          115,
+          90,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.5819462227912933,
+      "macro_f1": 0.31499713720191325,
+      "per_class_f1": {
+        "Walking": 0.8191543555781966,
+        "Upstairs": 0.12530120481927712,
+        "Downstairs": 0.22014051522248243,
+        "Sitting": 0.07272727272727272,
+        "Standing": 0.33766233766233766
+      },
+      "confusion": [
+        [
+          804,
+          82,
+          108,
+          18,
+          0
+        ],
+        [
+          62,
+          26,
+          50,
+          62,
+          57
+        ],
+        [
+          85,
+          34,
+          47,
+          44,
+          12
+        ],
+        [
+          0,
+          6,
+          0,
+          6,
+          4
+        ],
+        [
+          0,
+          10,
+          0,
+          19,
+          26
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.10755441741357234,
+      "macro_f1": 0.0830272524945834,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.057692307692307696,
+        "Downstairs": 0.2888165038002172,
+        "Sitting": 0.06862745098039216,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          429,
+          409,
+          174,
+          0
+        ],
+        [
+          0,
+          21,
+          142,
+          94,
+          0
+        ],
+        [
+          0,
+          21,
+          133,
+          68,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.10243277848911651,
+      "macro_f1": 0.09271021134375171,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.07707509881422925,
+        "Downstairs": 0.30484330484330485,
+        "Sitting": 0.08163265306122448,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          672,
+          230,
+          110,
+          0
+        ],
+        [
+          0,
+          39,
+          128,
+          90,
+          0
+        ],
+        [
+          0,
+          44,
+          107,
+          71,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.10499359795134443,
+      "macro_f1": 0.09195523344690801,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.07053941908713693,
+        "Downstairs": 0.3034300791556728,
+        "Sitting": 0.08383233532934131,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          634,
+          272,
+          105,
+          0
+        ],
+        [
+          0,
+          34,
+          134,
+          89,
+          0
+        ],
+        [
+          0,
+          39,
+          115,
+          68,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.09539052496798976,
+      "macro_f1": 0.07684283691927532,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.0547945205479452,
+        "Downstairs": 0.2688679245283019,
+        "Sitting": 0.058577405857740586,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          429,
+          363,
+          219,
+          0
+        ],
+        [
+          0,
+          20,
+          134,
+          103,
+          0
+        ],
+        [
+          0,
+          24,
+          114,
+          84,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.09923175416133162,
+      "macro_f1": 0.0821540279314374,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.05995203836930456,
+        "Downstairs": 0.2777777777777778,
+        "Sitting": 0.07106598984771574,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          520,
+          338,
+          153,
+          0
+        ],
+        [
+          0,
+          25,
+          138,
+          94,
+          0
+        ],
+        [
+          0,
+          32,
+          115,
+          75,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.051856594110115235,
+      "macro_f1": 0.06410117334768677,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.0456140350877193,
+        "Downstairs": 0.2482758620689655,
+        "Sitting": 0.026615969581749048,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          284,
+          117,
+          611,
+          0
+        ],
+        [
+          0,
+          13,
+          37,
+          207,
+          0
+        ],
+        [
+          0,
+          16,
+          54,
+          152,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          52,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.10115236875800256,
+      "macro_f1": 0.07889283407629204,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.05673758865248227,
+        "Downstairs": 0.2739420935412027,
+        "Sitting": 0.06181015452538632,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          408,
+          397,
+          206,
+          0
+        ],
+        [
+          0,
+          20,
+          141,
+          96,
+          0
+        ],
+        [
+          0,
+          20,
+          123,
+          79,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.09795134443021766,
+      "macro_f1": 0.08586866379771584,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.0668824163969795,
+        "Downstairs": 0.289544235924933,
+        "Sitting": 0.07291666666666667,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          600,
+          273,
+          139,
+          0
+        ],
+        [
+          0,
+          31,
+          128,
+          98,
+          0
+        ],
+        [
+          0,
+          39,
+          108,
+          75,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.09539052496798976,
+      "macro_f1": 0.07806530436402986,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.05511811023622047,
+        "Downstairs": 0.27327690447400244,
+        "Sitting": 0.059957173447537475,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          458,
+          343,
+          210,
+          0
+        ],
+        [
+          0,
+          21,
+          134,
+          102,
+          0
+        ],
+        [
+          0,
+          26,
+          113,
+          83,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.09539052496798976,
+      "macro_f1": 0.0801151542420067,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.060459492140266025,
+        "Downstairs": 0.275,
+        "Sitting": 0.06511627906976744,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          512,
+          322,
+          178,
+          0
+        ],
+        [
+          0,
+          25,
+          131,
+          101,
+          0
+        ],
+        [
+          0,
+          33,
+          110,
+          79,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.09475032010243278,
+      "macro_f1": 0.07780692826321721,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.05377720870678617,
+        "Downstairs": 0.27261761158021713,
+        "Sitting": 0.06263982102908278,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          475,
+          346,
+          191,
+          0
+        ],
+        [
+          0,
+          21,
+          133,
+          103,
+          0
+        ],
+        [
+          0,
+          28,
+          113,
+          81,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.10307298335467349,
+      "macro_f1": 0.0956468177212858,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.07765151515151515,
+        "Downstairs": 0.31547619047619047,
+        "Sitting": 0.0851063829787234,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          713,
+          200,
+          99,
+          0
+        ],
+        [
+          0,
+          41,
+          129,
+          87,
+          0
+        ],
+        [
+          0,
+          45,
+          106,
+          71,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.09859154929577464,
+      "macro_f1": 0.08476858813700919,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.06444444444444444,
+        "Downstairs": 0.2857142857142857,
+        "Sitting": 0.07368421052631578,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          575,
+          296,
+          141,
+          0
+        ],
+        [
+          0,
+          29,
+          133,
+          95,
+          0
+        ],
+        [
+          0,
+          39,
+          111,
+          72,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.11011523687580026,
+      "macro_f1": 0.0834876608981675,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.05874125874125874,
+        "Downstairs": 0.28303850156087407,
+        "Sitting": 0.07368421052631578,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          416,
+          445,
+          150,
+          0
+        ],
+        [
+          0,
+          21,
+          143,
+          93,
+          0
+        ],
+        [
+          0,
+          21,
+          136,
+          65,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "uci_to_wisdm",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.10435339308578745,
+      "macro_f1": 0.08047520799595204,
+      "per_class_f1": {
+        "Walking": 0.0019743336623889436,
+        "Upstairs": 0.056417489421720736,
+        "Downstairs": 0.27856365614798695,
+        "Sitting": 0.06542056074766354,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          1,
+          411,
+          412,
+          188,
+          0
+        ],
+        [
+          0,
+          20,
+          142,
+          95,
+          0
+        ],
+        [
+          0,
+          21,
+          128,
+          73,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          42,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3871773522064946,
+      "macro_f1": 0.24858353120727122,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.5006587615283268,
+        "Downstairs": 0.14479638009049775,
+        "Sitting": 0.5974625144175317,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          206,
+          22,
+          15,
+          0
+        ],
+        [
+          1,
+          190,
+          0,
+          15,
+          0
+        ],
+        [
+          1,
+          157,
+          16,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          259,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          298,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.23397169025811823,
+      "macro_f1": 0.16841267119229836,
+      "per_class_f1": {
+        "Walking": 0.5738636363636364,
+        "Upstairs": 0.151797603195739,
+        "Downstairs": 0.1164021164021164,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          202,
+          3,
+          38,
+          0,
+          0
+        ],
+        [
+          123,
+          57,
+          26,
+          0,
+          0
+        ],
+        [
+          117,
+          44,
+          22,
+          0,
+          0
+        ],
+        [
+          13,
+          168,
+          90,
+          0,
+          0
+        ],
+        [
+          6,
+          273,
+          19,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.2414654454621149,
+      "macro_f1": 0.16944926762429643,
+      "per_class_f1": {
+        "Walking": 0.5368956743002544,
+        "Upstairs": 0.15472779369627507,
+        "Downstairs": 0.10526315789473684,
+        "Sitting": 0.050359712230215826,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          211,
+          3,
+          29,
+          0,
+          0
+        ],
+        [
+          126,
+          54,
+          26,
+          0,
+          0
+        ],
+        [
+          123,
+          42,
+          18,
+          0,
+          0
+        ],
+        [
+          41,
+          152,
+          71,
+          7,
+          0
+        ],
+        [
+          42,
+          241,
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3147377185678601,
+      "macro_f1": 0.2464543417012696,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.32158590308370044,
+        "Downstairs": 0.45454545454545453,
+        "Sitting": 0.45614035087719296,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          68,
+          105,
+          70,
+          0
+        ],
+        [
+          0,
+          73,
+          86,
+          47,
+          0
+        ],
+        [
+          0,
+          45,
+          110,
+          28,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          195,
+          68
+        ],
+        [
+          0,
+          54,
+          0,
+          244,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.38800999167360534,
+      "macro_f1": 0.3127017224800368,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.40476190476190477,
+        "Downstairs": 0.2947761194029851,
+        "Sitting": 0.007352941176470588,
+        "Standing": 0.8566176470588235
+      },
+      "confusion": [
+        [
+          0,
+          86,
+          157,
+          0,
+          0
+        ],
+        [
+          0,
+          153,
+          53,
+          0,
+          0
+        ],
+        [
+          51,
+          53,
+          79,
+          0,
+          0
+        ],
+        [
+          0,
+          230,
+          27,
+          1,
+          13
+        ],
+        [
+          0,
+          28,
+          37,
+          0,
+          233
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.38884263114071604,
+      "macro_f1": 0.3549506301355202,
+      "per_class_f1": {
+        "Walking": 0.43799472295514513,
+        "Upstairs": 0.20460358056265984,
+        "Downstairs": 0.11149825783972125,
+        "Sitting": 0.5231607629427792,
+        "Standing": 0.4974958263772955
+      },
+      "confusion": [
+        [
+          166,
+          53,
+          24,
+          0,
+          0
+        ],
+        [
+          116,
+          40,
+          50,
+          0,
+          0
+        ],
+        [
+          136,
+          31,
+          16,
+          0,
+          0
+        ],
+        [
+          8,
+          8,
+          7,
+          96,
+          152
+        ],
+        [
+          89,
+          53,
+          7,
+          0,
+          149
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.5961698584512906,
+      "macro_f1": 0.5620825411266397,
+      "per_class_f1": {
+        "Walking": 0.16374269005847952,
+        "Upstairs": 0.5551948051948052,
+        "Downstairs": 0.5645645645645646,
+        "Sitting": 0.774617067833698,
+        "Standing": 0.7522935779816514
+      },
+      "confusion": [
+        [
+          28,
+          167,
+          47,
+          0,
+          1
+        ],
+        [
+          11,
+          171,
+          9,
+          0,
+          15
+        ],
+        [
+          25,
+          63,
+          94,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          177,
+          94
+        ],
+        [
+          35,
+          9,
+          0,
+          8,
+          246
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.5953372189841799,
+      "macro_f1": 0.5733884373861671,
+      "per_class_f1": {
+        "Walking": 0.24186046511627907,
+        "Upstairs": 0.3799126637554585,
+        "Downstairs": 0.5514018691588785,
+        "Sitting": 0.8778467908902692,
+        "Standing": 0.8159203980099502
+      },
+      "confusion": [
+        [
+          52,
+          124,
+          67,
+          0,
+          0
+        ],
+        [
+          51,
+          87,
+          60,
+          0,
+          8
+        ],
+        [
+          24,
+          41,
+          118,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          212,
+          51
+        ],
+        [
+          52,
+          0,
+          0,
+          0,
+          246
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.6311407160699417,
+      "macro_f1": 0.5965304344252265,
+      "per_class_f1": {
+        "Walking": 0.3007518796992481,
+        "Upstairs": 0.40616966580976865,
+        "Downstairs": 0.532520325203252,
+        "Sitting": 0.903954802259887,
+        "Standing": 0.8392554991539763
+      },
+      "confusion": [
+        [
+          60,
+          77,
+          101,
+          0,
+          5
+        ],
+        [
+          34,
+          79,
+          77,
+          0,
+          16
+        ],
+        [
+          20,
+          27,
+          131,
+          5,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          240,
+          24
+        ],
+        [
+          35,
+          0,
+          0,
+          15,
+          248
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.6203164029975021,
+      "macro_f1": 0.5865123017648101,
+      "per_class_f1": {
+        "Walking": 0.32195121951219513,
+        "Upstairs": 0.3854748603351955,
+        "Downstairs": 0.5821782178217821,
+        "Sitting": 0.8628884826325411,
+        "Standing": 0.7800687285223368
+      },
+      "confusion": [
+        [
+          66,
+          72,
+          98,
+          1,
+          6
+        ],
+        [
+          44,
+          69,
+          77,
+          0,
+          16
+        ],
+        [
+          15,
+          11,
+          147,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          236,
+          35
+        ],
+        [
+          42,
+          0,
+          0,
+          29,
+          227
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.42464612822647796,
+      "macro_f1": 0.32787301450574463,
+      "per_class_f1": {
+        "Walking": 0.28776978417266186,
+        "Upstairs": 0.1927710843373494,
+        "Downstairs": 0.4551282051282051,
+        "Sitting": 0.036231884057971016,
+        "Standing": 0.6674641148325359
+      },
+      "confusion": [
+        [
+          60,
+          7,
+          176,
+          0,
+          0
+        ],
+        [
+          59,
+          24,
+          123,
+          0,
+          0
+        ],
+        [
+          36,
+          5,
+          142,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          5,
+          259
+        ],
+        [
+          19,
+          0,
+          0,
+          0,
+          279
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.6194837635303914,
+      "macro_f1": 0.5995120896423323,
+      "per_class_f1": {
+        "Walking": 0.4678111587982833,
+        "Upstairs": 0.42424242424242425,
+        "Downstairs": 0.6328502415458938,
+        "Sitting": 0.7279411764705882,
+        "Standing": 0.7447154471544716
+      },
+      "confusion": [
+        [
+          109,
+          49,
+          70,
+          11,
+          4
+        ],
+        [
+          82,
+          77,
+          30,
+          0,
+          17
+        ],
+        [
+          32,
+          7,
+          131,
+          13,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          198,
+          67
+        ],
+        [
+          0,
+          18,
+          0,
+          51,
+          229
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.556203164029975,
+      "macro_f1": 0.5147367419645821,
+      "per_class_f1": {
+        "Walking": 0.35443037974683544,
+        "Upstairs": 0.2896551724137931,
+        "Downstairs": 0.5196261682242991,
+        "Sitting": 0.6889279437609842,
+        "Standing": 0.7210440456769984
+      },
+      "confusion": [
+        [
+          70,
+          37,
+          121,
+          12,
+          3
+        ],
+        [
+          56,
+          42,
+          92,
+          0,
+          16
+        ],
+        [
+          26,
+          5,
+          139,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          196,
+          75
+        ],
+        [
+          0,
+          0,
+          0,
+          77,
+          221
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.5736885928393006,
+      "macro_f1": 0.5482787497007383,
+      "per_class_f1": {
+        "Walking": 0.21188630490956073,
+        "Upstairs": 0.3877995642701525,
+        "Downstairs": 0.6519607843137255,
+        "Sitting": 0.7819548872180451,
+        "Standing": 0.7077922077922078
+      },
+      "confusion": [
+        [
+          41,
+          137,
+          44,
+          1,
+          20
+        ],
+        [
+          53,
+          89,
+          48,
+          0,
+          16
+        ],
+        [
+          23,
+          15,
+          133,
+          11,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          208,
+          63
+        ],
+        [
+          27,
+          12,
+          0,
+          41,
+          218
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.5995004163197336,
+      "macro_f1": 0.5613044452014522,
+      "per_class_f1": {
+        "Walking": 0.18435754189944134,
+        "Upstairs": 0.3875,
+        "Downstairs": 0.6072289156626506,
+        "Sitting": 0.8747855917667239,
+        "Standing": 0.7526501766784452
+      },
+      "confusion": [
+        [
+          33,
+          144,
+          45,
+          0,
+          21
+        ],
+        [
+          35,
+          93,
+          61,
+          0,
+          17
+        ],
+        [
+          9,
+          37,
+          126,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          255,
+          16
+        ],
+        [
+          38,
+          0,
+          0,
+          47,
+          213
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.3971690258118235,
+      "macro_f1": 0.3518757957471366,
+      "per_class_f1": {
+        "Walking": 0.09420289855072464,
+        "Upstairs": 0.30148619957537154,
+        "Downstairs": 0.41723356009070295,
+        "Sitting": 0.592797783933518,
+        "Standing": 0.35365853658536583
+      },
+      "confusion": [
+        [
+          13,
+          127,
+          85,
+          10,
+          8
+        ],
+        [
+          9,
+          71,
+          81,
+          5,
+          40
+        ],
+        [
+          11,
+          67,
+          92,
+          11,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          214,
+          57
+        ],
+        [
+          0,
+          0,
+          0,
+          211,
+          87
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.5237302248126561,
+      "macro_f1": 0.469959923324551,
+      "per_class_f1": {
+        "Walking": 0.1314878892733564,
+        "Upstairs": 0.2895927601809955,
+        "Downstairs": 0.46028513238289204,
+        "Sitting": 0.7420494699646644,
+        "Standing": 0.7263843648208469
+      },
+      "confusion": [
+        [
+          19,
+          121,
+          94,
+          0,
+          9
+        ],
+        [
+          19,
+          64,
+          101,
+          0,
+          22
+        ],
+        [
+          8,
+          51,
+          113,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          210,
+          61
+        ],
+        [
+          0,
+          0,
+          0,
+          75,
+          223
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.5953372189841799,
+      "macro_f1": 0.5525301345364114,
+      "per_class_f1": {
+        "Walking": 0.17765042979942694,
+        "Upstairs": 0.32108317214700194,
+        "Downstairs": 0.5528455284552846,
+        "Sitting": 0.8613138686131386,
+        "Standing": 0.8497576736672051
+      },
+      "confusion": [
+        [
+          31,
+          170,
+          37,
+          0,
+          5
+        ],
+        [
+          58,
+          83,
+          47,
+          0,
+          18
+        ],
+        [
+          17,
+          58,
+          102,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          236,
+          35
+        ],
+        [
+          0,
+          0,
+          0,
+          35,
+          263
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.6211490424646128,
+      "macro_f1": 0.5827147471087377,
+      "per_class_f1": {
+        "Walking": 0.23100303951367782,
+        "Upstairs": 0.3592592592592593,
+        "Downstairs": 0.5973333333333334,
+        "Sitting": 0.8789571694599627,
+        "Standing": 0.8470209339774557
+      },
+      "confusion": [
+        [
+          38,
+          174,
+          24,
+          0,
+          7
+        ],
+        [
+          35,
+          97,
+          56,
+          0,
+          18
+        ],
+        [
+          6,
+          55,
+          112,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          236,
+          35
+        ],
+        [
+          7,
+          8,
+          0,
+          20,
+          263
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 42,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.6394671107410491,
+      "macro_f1": 0.5881486914033418,
+      "per_class_f1": {
+        "Walking": 0.16129032258064516,
+        "Upstairs": 0.37735849056603776,
+        "Downstairs": 0.6201550387596899,
+        "Sitting": 0.9071428571428571,
+        "Standing": 0.8747967479674796
+      },
+      "confusion": [
+        [
+          25,
+          170,
+          33,
+          3,
+          12
+        ],
+        [
+          37,
+          100,
+          51,
+          0,
+          18
+        ],
+        [
+          5,
+          47,
+          120,
+          10,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          254,
+          17
+        ],
+        [
+          0,
+          7,
+          0,
+          22,
+          269
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.4266180492251595,
+      "macro_f1": 0.3004752883167531,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.5560407569141194,
+        "Downstairs": 0.3183673469387755,
+        "Sitting": 0.6279683377308707,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          180,
+          42,
+          9,
+          0
+        ],
+        [
+          0,
+          191,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          125,
+          39,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          238,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          265,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.22515952597994532,
+      "macro_f1": 0.18959396867346717,
+      "per_class_f1": {
+        "Walking": 0.44020797227036396,
+        "Upstairs": 0.14363143631436315,
+        "Downstairs": 0.3641304347826087,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          127,
+          38,
+          66,
+          0,
+          0
+        ],
+        [
+          96,
+          53,
+          42,
+          0,
+          0
+        ],
+        [
+          41,
+          56,
+          67,
+          0,
+          0
+        ],
+        [
+          44,
+          174,
+          28,
+          0,
+          0
+        ],
+        [
+          38,
+          226,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.20510483135824978,
+      "macro_f1": 0.1551718051260838,
+      "per_class_f1": {
+        "Walking": 0.32858990944372574,
+        "Upstairs": 0.17358490566037735,
+        "Downstairs": 0.2736842105263158,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          127,
+          44,
+          60,
+          0,
+          0
+        ],
+        [
+          93,
+          46,
+          52,
+          0,
+          0
+        ],
+        [
+          71,
+          41,
+          52,
+          0,
+          0
+        ],
+        [
+          120,
+          75,
+          51,
+          0,
+          0
+        ],
+        [
+          131,
+          133,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.2999088422971741,
+      "macro_f1": 0.22471498894165717,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.4270833333333333,
+        "Downstairs": 0.2914572864321608,
+        "Sitting": 0.40503432494279173,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          99,
+          5,
+          127,
+          0
+        ],
+        [
+          0,
+          123,
+          1,
+          67,
+          0
+        ],
+        [
+          0,
+          88,
+          29,
+          47,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          177,
+          49
+        ],
+        [
+          0,
+          55,
+          0,
+          210,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.4266180492251595,
+      "macro_f1": 0.342957853722175,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.4217252396166134,
+        "Downstairs": 0.4734848484848485,
+        "Sitting": 0.031007751937984496,
+        "Standing": 0.7885714285714286
+      },
+      "confusion": [
+        [
+          0,
+          91,
+          140,
+          0,
+          0
+        ],
+        [
+          0,
+          132,
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          39,
+          125,
+          0,
+          0
+        ],
+        [
+          23,
+          133,
+          33,
+          4,
+          53
+        ],
+        [
+          3,
+          40,
+          7,
+          8,
+          207
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.31449407474931634,
+      "macro_f1": 0.2518481913863271,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.36220472440944884,
+        "Downstairs": 0.40899795501022496,
+        "Sitting": 0.4880382775119617,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          87,
+          133,
+          11,
+          0
+        ],
+        [
+          0,
+          92,
+          92,
+          7,
+          0
+        ],
+        [
+          0,
+          64,
+          100,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          153,
+          74
+        ],
+        [
+          0,
+          55,
+          0,
+          210,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.2999088422971741,
+      "macro_f1": 0.2503844589032652,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3650485436893204,
+        "Downstairs": 0.4043010752688172,
+        "Sitting": 0.4459234608985025,
+        "Standing": 0.03664921465968586
+      },
+      "confusion": [
+        [
+          0,
+          89,
+          124,
+          16,
+          2
+        ],
+        [
+          0,
+          94,
+          83,
+          1,
+          13
+        ],
+        [
+          0,
+          66,
+          94,
+          1,
+          3
+        ],
+        [
+          0,
+          20,
+          0,
+          134,
+          92
+        ],
+        [
+          0,
+          55,
+          0,
+          203,
+          7
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.29626253418413856,
+      "macro_f1": 0.24800366833851933,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3639921722113503,
+        "Downstairs": 0.4057377049180328,
+        "Sitting": 0.43373493975903615,
+        "Standing": 0.03655352480417755
+      },
+      "confusion": [
+        [
+          0,
+          88,
+          136,
+          6,
+          1
+        ],
+        [
+          0,
+          93,
+          89,
+          0,
+          9
+        ],
+        [
+          0,
+          65,
+          99,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          126,
+          101
+        ],
+        [
+          0,
+          55,
+          0,
+          203,
+          7
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.3072014585232452,
+      "macro_f1": 0.26110351094126333,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3786008230452675,
+        "Downstairs": 0.4106776180698152,
+        "Sitting": 0.44142614601018676,
+        "Standing": 0.07481296758104738
+      },
+      "confusion": [
+        [
+          0,
+          84,
+          133,
+          10,
+          4
+        ],
+        [
+          0,
+          92,
+          90,
+          0,
+          9
+        ],
+        [
+          0,
+          63,
+          100,
+          0,
+          1
+        ],
+        [
+          0,
+          9,
+          0,
+          130,
+          107
+        ],
+        [
+          0,
+          47,
+          0,
+          203,
+          15
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.309024612579763,
+      "macro_f1": 0.26430332605413864,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38333333333333336,
+        "Downstairs": 0.4130879345603272,
+        "Sitting": 0.43686006825938567,
+        "Standing": 0.08823529411764706
+      },
+      "confusion": [
+        [
+          0,
+          83,
+          134,
+          9,
+          5
+        ],
+        [
+          0,
+          92,
+          90,
+          0,
+          9
+        ],
+        [
+          0,
+          62,
+          101,
+          0,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          128,
+          110
+        ],
+        [
+          0,
+          44,
+          0,
+          203,
+          18
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.3245214220601641,
+      "macro_f1": 0.2652731657257334,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38253638253638256,
+        "Downstairs": 0.4186991869918699,
+        "Sitting": 0.48580441640378547,
+        "Standing": 0.03932584269662921
+      },
+      "confusion": [
+        [
+          0,
+          87,
+          133,
+          11,
+          0
+        ],
+        [
+          0,
+          92,
+          92,
+          7,
+          0
+        ],
+        [
+          0,
+          61,
+          103,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          154,
+          84
+        ],
+        [
+          0,
+          42,
+          0,
+          216,
+          7
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.29717411121239745,
+      "macro_f1": 0.2523062537081039,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38253638253638256,
+        "Downstairs": 0.40756302521008403,
+        "Sitting": 0.4219269102990033,
+        "Standing": 0.04950495049504951
+      },
+      "confusion": [
+        [
+          0,
+          84,
+          129,
+          14,
+          4
+        ],
+        [
+          0,
+          92,
+          86,
+          1,
+          12
+        ],
+        [
+          0,
+          64,
+          97,
+          1,
+          2
+        ],
+        [
+          0,
+          8,
+          0,
+          127,
+          111
+        ],
+        [
+          0,
+          42,
+          0,
+          213,
+          10
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.30355515041020964,
+      "macro_f1": 0.2612445663989058,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38413361169102295,
+        "Downstairs": 0.4041666666666667,
+        "Sitting": 0.4217687074829932,
+        "Standing": 0.09615384615384616
+      },
+      "confusion": [
+        [
+          0,
+          83,
+          130,
+          13,
+          5
+        ],
+        [
+          0,
+          92,
+          89,
+          1,
+          9
+        ],
+        [
+          0,
+          63,
+          97,
+          1,
+          3
+        ],
+        [
+          0,
+          8,
+          0,
+          124,
+          114
+        ],
+        [
+          0,
+          42,
+          0,
+          203,
+          20
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.3053783044667274,
+      "macro_f1": 0.2628752583629617,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38493723849372385,
+        "Downstairs": 0.4130879345603272,
+        "Sitting": 0.4199655765920826,
+        "Standing": 0.0963855421686747
+      },
+      "confusion": [
+        [
+          0,
+          83,
+          133,
+          10,
+          5
+        ],
+        [
+          0,
+          92,
+          91,
+          0,
+          8
+        ],
+        [
+          0,
+          62,
+          101,
+          0,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          122,
+          116
+        ],
+        [
+          0,
+          42,
+          0,
+          203,
+          20
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.31175934366453967,
+      "macro_f1": 0.26740056372767995,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3865546218487395,
+        "Downstairs": 0.4186991869918699,
+        "Sitting": 0.4341880341880342,
+        "Standing": 0.0975609756097561
+      },
+      "confusion": [
+        [
+          0,
+          83,
+          134,
+          9,
+          5
+        ],
+        [
+          0,
+          92,
+          91,
+          0,
+          8
+        ],
+        [
+          0,
+          60,
+          103,
+          0,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          127,
+          111
+        ],
+        [
+          0,
+          42,
+          0,
+          203,
+          20
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.29626253418413856,
+      "macro_f1": 0.24652926126370653,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3614931237721022,
+        "Downstairs": 0.4107883817427386,
+        "Sitting": 0.4226289517470882,
+        "Standing": 0.03773584905660377
+      },
+      "confusion": [
+        [
+          0,
+          87,
+          129,
+          15,
+          0
+        ],
+        [
+          0,
+          92,
+          90,
+          9,
+          0
+        ],
+        [
+          0,
+          64,
+          99,
+          1,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          127,
+          99
+        ],
+        [
+          0,
+          55,
+          0,
+          203,
+          7
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.3072014585232452,
+      "macro_f1": 0.2589374544126835,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3717171717171717,
+        "Downstairs": 0.4066390041493776,
+        "Sitting": 0.44966442953020136,
+        "Standing": 0.06666666666666667
+      },
+      "confusion": [
+        [
+          0,
+          87,
+          131,
+          11,
+          2
+        ],
+        [
+          0,
+          92,
+          89,
+          1,
+          9
+        ],
+        [
+          0,
+          64,
+          98,
+          1,
+          1
+        ],
+        [
+          0,
+          12,
+          0,
+          134,
+          100
+        ],
+        [
+          0,
+          49,
+          0,
+          203,
+          13
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.3072014585232452,
+      "macro_f1": 0.2561385866352508,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3702213279678068,
+        "Downstairs": 0.4089068825910931,
+        "Sitting": 0.4594594594594595,
+        "Standing": 0.042105263157894736
+      },
+      "confusion": [
+        [
+          0,
+          84,
+          138,
+          6,
+          3
+        ],
+        [
+          0,
+          92,
+          91,
+          1,
+          7
+        ],
+        [
+          0,
+          62,
+          101,
+          0,
+          1
+        ],
+        [
+          0,
+          14,
+          0,
+          136,
+          96
+        ],
+        [
+          0,
+          54,
+          0,
+          203,
+          8
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.3072014585232452,
+      "macro_f1": 0.26110999618328634,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38016528925619836,
+        "Downstairs": 0.4186991869918699,
+        "Sitting": 0.43686006825938567,
+        "Standing": 0.06982543640897755
+      },
+      "confusion": [
+        [
+          0,
+          83,
+          134,
+          9,
+          5
+        ],
+        [
+          0,
+          92,
+          91,
+          0,
+          8
+        ],
+        [
+          0,
+          59,
+          103,
+          0,
+          2
+        ],
+        [
+          0,
+          11,
+          0,
+          128,
+          107
+        ],
+        [
+          0,
+          48,
+          0,
+          203,
+          14
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 43,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.3081130355515041,
+      "macro_f1": 0.26338766101379396,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.38493723849372385,
+        "Downstairs": 0.4225352112676056,
+        "Sitting": 0.43103448275862066,
+        "Standing": 0.0784313725490196
+      },
+      "confusion": [
+        [
+          0,
+          83,
+          137,
+          6,
+          5
+        ],
+        [
+          0,
+          92,
+          91,
+          0,
+          8
+        ],
+        [
+          0,
+          57,
+          105,
+          0,
+          2
+        ],
+        [
+          0,
+          9,
+          0,
+          125,
+          112
+        ],
+        [
+          0,
+          46,
+          0,
+          203,
+          16
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3626943005181347,
+      "macro_f1": 0.23148861829336037,
+      "per_class_f1": {
+        "Walking": 0.10101010101010101,
+        "Upstairs": 0.4570596797671033,
+        "Downstairs": 0.030927835051546393,
+        "Sitting": 0.568445475638051,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          15,
+          189,
+          12,
+          45,
+          0
+        ],
+        [
+          15,
+          157,
+          6,
+          25,
+          0
+        ],
+        [
+          6,
+          138,
+          3,
+          26,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          245,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          276,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.20466321243523317,
+      "macro_f1": 0.13967579407404082,
+      "per_class_f1": {
+        "Walking": 0.39942938659058486,
+        "Upstairs": 0.23319615912208505,
+        "Downstairs": 0.06575342465753424,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          140,
+          49,
+          72,
+          0,
+          0
+        ],
+        [
+          82,
+          85,
+          36,
+          0,
+          0
+        ],
+        [
+          109,
+          52,
+          12,
+          0,
+          0
+        ],
+        [
+          68,
+          117,
+          60,
+          0,
+          0
+        ],
+        [
+          41,
+          223,
+          12,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.21848013816925735,
+      "macro_f1": 0.14484561343870092,
+      "per_class_f1": {
+        "Walking": 0.396732788798133,
+        "Upstairs": 0.22338568935427575,
+        "Downstairs": 0.10410958904109589,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          170,
+          23,
+          68,
+          0,
+          0
+        ],
+        [
+          107,
+          64,
+          32,
+          0,
+          0
+        ],
+        [
+          119,
+          35,
+          19,
+          0,
+          0
+        ],
+        [
+          90,
+          106,
+          49,
+          0,
+          0
+        ],
+        [
+          110,
+          142,
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.28756476683937826,
+      "macro_f1": 0.16479816764475652,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.35789473684210527,
+        "Downstairs": 0.022727272727272728,
+        "Sitting": 0.44336882865440463,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          107,
+          0,
+          154,
+          0
+        ],
+        [
+          0,
+          102,
+          1,
+          100,
+          0
+        ],
+        [
+          0,
+          75,
+          2,
+          96,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          229,
+          0
+        ],
+        [
+          0,
+          67,
+          0,
+          209,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3531951640759931,
+      "macro_f1": 0.30839975537451425,
+      "per_class_f1": {
+        "Walking": 0.021505376344086023,
+        "Upstairs": 0.3644251626898048,
+        "Downstairs": 0.3460410557184751,
+        "Sitting": 0.1461794019933555,
+        "Standing": 0.6638477801268499
+      },
+      "confusion": [
+        [
+          3,
+          175,
+          83,
+          0,
+          0
+        ],
+        [
+          0,
+          168,
+          19,
+          16,
+          0
+        ],
+        [
+          15,
+          99,
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          178,
+          5,
+          22,
+          40
+        ],
+        [
+          0,
+          99,
+          2,
+          18,
+          157
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.4309153713298791,
+      "macro_f1": 0.39824336086279466,
+      "per_class_f1": {
+        "Walking": 0.1267605633802817,
+        "Upstairs": 0.43018867924528303,
+        "Downstairs": 0.4281524926686217,
+        "Sitting": 0.47195357833655704,
+        "Standing": 0.5341614906832298
+      },
+      "confusion": [
+        [
+          18,
+          129,
+          66,
+          18,
+          30
+        ],
+        [
+          2,
+          114,
+          29,
+          16,
+          42
+        ],
+        [
+          3,
+          83,
+          73,
+          13,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          122,
+          123
+        ],
+        [
+          0,
+          1,
+          0,
+          103,
+          172
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.47150259067357514,
+      "macro_f1": 0.41902553886432736,
+      "per_class_f1": {
+        "Walking": 0.0449438202247191,
+        "Upstairs": 0.5062111801242236,
+        "Downstairs": 0.45714285714285713,
+        "Sitting": 0.4393939393939394,
+        "Standing": 0.6474358974358975
+      },
+      "confusion": [
+        [
+          6,
+          143,
+          92,
+          17,
+          3
+        ],
+        [
+          0,
+          163,
+          24,
+          16,
+          0
+        ],
+        [
+          0,
+          72,
+          88,
+          13,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          87,
+          143
+        ],
+        [
+          0,
+          48,
+          8,
+          18,
+          202
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.5146804835924007,
+      "macro_f1": 0.45493929677899236,
+      "per_class_f1": {
+        "Walking": 0.03759398496240601,
+        "Upstairs": 0.5612244897959183,
+        "Downstairs": 0.5103092783505154,
+        "Sitting": 0.46859903381642515,
+        "Standing": 0.696969696969697
+      },
+      "confusion": [
+        [
+          5,
+          127,
+          98,
+          23,
+          8
+        ],
+        [
+          0,
+          165,
+          18,
+          16,
+          4
+        ],
+        [
+          0,
+          60,
+          99,
+          14,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          97,
+          142
+        ],
+        [
+          0,
+          27,
+          0,
+          19,
+          230
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.5224525043177893,
+      "macro_f1": 0.4543172014272562,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.6263048016701461,
+        "Downstairs": 0.5,
+        "Sitting": 0.42748091603053434,
+        "Standing": 0.7178002894356006
+      },
+      "confusion": [
+        [
+          0,
+          87,
+          155,
+          18,
+          1
+        ],
+        [
+          0,
+          150,
+          33,
+          15,
+          5
+        ],
+        [
+          0,
+          37,
+          123,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          84,
+          161
+        ],
+        [
+          0,
+          2,
+          8,
+          18,
+          248
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.531951640759931,
+      "macro_f1": 0.4662057405111174,
+      "per_class_f1": {
+        "Walking": 0.015209125475285171,
+        "Upstairs": 0.6423982869379015,
+        "Downstairs": 0.4879032258064516,
+        "Sitting": 0.45614035087719296,
+        "Standing": 0.7293777134587555
+      },
+      "confusion": [
+        [
+          2,
+          75,
+          166,
+          17,
+          1
+        ],
+        [
+          0,
+          150,
+          30,
+          15,
+          8
+        ],
+        [
+          0,
+          39,
+          121,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          91,
+          154
+        ],
+        [
+          0,
+          0,
+          6,
+          18,
+          252
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.41796200345423146,
+      "macro_f1": 0.3841114318702971,
+      "per_class_f1": {
+        "Walking": 0.1554054054054054,
+        "Upstairs": 0.3527272727272727,
+        "Downstairs": 0.41975308641975306,
+        "Sitting": 0.4111111111111111,
+        "Standing": 0.5815602836879432
+      },
+      "confusion": [
+        [
+          23,
+          107,
+          106,
+          2,
+          23
+        ],
+        [
+          4,
+          97,
+          24,
+          16,
+          62
+        ],
+        [
+          8,
+          75,
+          85,
+          4,
+          1
+        ],
+        [
+          0,
+          16,
+          17,
+          74,
+          138
+        ],
+        [
+          0,
+          52,
+          0,
+          19,
+          205
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.48186528497409326,
+      "macro_f1": 0.40118302903694625,
+      "per_class_f1": {
+        "Walking": 0.022727272727272728,
+        "Upstairs": 0.49859943977591037,
+        "Downstairs": 0.2923076923076923,
+        "Sitting": 0.4641975308641975,
+        "Standing": 0.7280832095096582
+      },
+      "confusion": [
+        [
+          3,
+          202,
+          40,
+          15,
+          1
+        ],
+        [
+          0,
+          178,
+          8,
+          16,
+          1
+        ],
+        [
+          0,
+          126,
+          38,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          94,
+          150
+        ],
+        [
+          0,
+          5,
+          0,
+          26,
+          245
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.44905008635578586,
+      "macro_f1": 0.3737687136153955,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.4031746031746032,
+        "Downstairs": 0.3308270676691729,
+        "Sitting": 0.455,
+        "Standing": 0.6798418972332015
+      },
+      "confusion": [
+        [
+          0,
+          184,
+          37,
+          17,
+          23
+        ],
+        [
+          0,
+          127,
+          12,
+          16,
+          48
+        ],
+        [
+          0,
+          116,
+          44,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          91,
+          154
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          258
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.4991364421416235,
+      "macro_f1": 0.4306509625548179,
+      "per_class_f1": {
+        "Walking": 0.08791208791208792,
+        "Upstairs": 0.5355371900826447,
+        "Downstairs": 0.40476190476190477,
+        "Sitting": 0.4083769633507853,
+        "Standing": 0.7166666666666667
+      },
+      "confusion": [
+        [
+          12,
+          148,
+          78,
+          18,
+          5
+        ],
+        [
+          0,
+          162,
+          17,
+          10,
+          14
+        ],
+        [
+          0,
+          92,
+          68,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          78,
+          167
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          258
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.5051813471502591,
+      "macro_f1": 0.43200051376544685,
+      "per_class_f1": {
+        "Walking": 0.03018867924528302,
+        "Upstairs": 0.5871559633027523,
+        "Downstairs": 0.45965770171149145,
+        "Sitting": 0.3780821917808219,
+        "Standing": 0.7049180327868853
+      },
+      "confusion": [
+        [
+          4,
+          116,
+          120,
+          17,
+          4
+        ],
+        [
+          0,
+          160,
+          22,
+          3,
+          18
+        ],
+        [
+          0,
+          66,
+          94,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          69,
+          176
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          258
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.36183074265975823,
+      "macro_f1": 0.35716645182739637,
+      "per_class_f1": {
+        "Walking": 0.10741687979539642,
+        "Upstairs": 0.33519553072625696,
+        "Downstairs": 0.3766478342749529,
+        "Sitting": 0.45685279187817257,
+        "Standing": 0.509719222462203
+      },
+      "confusion": [
+        [
+          21,
+          99,
+          125,
+          16,
+          0
+        ],
+        [
+          32,
+          90,
+          65,
+          16,
+          0
+        ],
+        [
+          1,
+          63,
+          100,
+          9,
+          0
+        ],
+        [
+          37,
+          17,
+          32,
+          90,
+          69
+        ],
+        [
+          39,
+          65,
+          36,
+          18,
+          118
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.5431778929188256,
+      "macro_f1": 0.4925195068539446,
+      "per_class_f1": {
+        "Walking": 0.1267605633802817,
+        "Upstairs": 0.6967418546365914,
+        "Downstairs": 0.5779467680608364,
+        "Sitting": 0.3779527559055118,
+        "Standing": 0.6831955922865014
+      },
+      "confusion": [
+        [
+          18,
+          54,
+          154,
+          17,
+          18
+        ],
+        [
+          2,
+          139,
+          37,
+          16,
+          9
+        ],
+        [
+          3,
+          3,
+          152,
+          13,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          72,
+          173
+        ],
+        [
+          0,
+          0,
+          10,
+          18,
+          248
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.5034542314335061,
+      "macro_f1": 0.4498940278454945,
+      "per_class_f1": {
+        "Walking": 0.072992700729927,
+        "Upstairs": 0.5980861244019139,
+        "Downstairs": 0.4910394265232975,
+        "Sitting": 0.4031413612565445,
+        "Standing": 0.6842105263157895
+      },
+      "confusion": [
+        [
+          10,
+          60,
+          168,
+          17,
+          6
+        ],
+        [
+          3,
+          125,
+          55,
+          12,
+          8
+        ],
+        [
+          0,
+          23,
+          137,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          77,
+          160
+        ],
+        [
+          0,
+          7,
+          17,
+          18,
+          234
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.49568221070811747,
+      "macro_f1": 0.4308473400541552,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.593103448275862,
+        "Downstairs": 0.4734848484848485,
+        "Sitting": 0.4031413612565445,
+        "Standing": 0.6845070422535211
+      },
+      "confusion": [
+        [
+          0,
+          56,
+          182,
+          17,
+          6
+        ],
+        [
+          0,
+          129,
+          41,
+          12,
+          21
+        ],
+        [
+          0,
+          35,
+          125,
+          13,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          77,
+          164
+        ],
+        [
+          0,
+          8,
+          7,
+          18,
+          243
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 44,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.49740932642487046,
+      "macro_f1": 0.43383415284642785,
+      "per_class_f1": {
+        "Walking": 0.007633587786259542,
+        "Upstairs": 0.5962264150943396,
+        "Downstairs": 0.5135699373695198,
+        "Sitting": 0.39892183288409705,
+        "Standing": 0.6528189910979229
+      },
+      "confusion": [
+        [
+          1,
+          91,
+          148,
+          17,
+          4
+        ],
+        [
+          0,
+          158,
+          25,
+          4,
+          16
+        ],
+        [
+          0,
+          37,
+          123,
+          13,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          74,
+          158
+        ],
+        [
+          0,
+          28,
+          10,
+          18,
+          220
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3879310344827586,
+      "macro_f1": 0.22490113380999444,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.49347568208778175,
+        "Downstairs": 0.0,
+        "Sitting": 0.6310299869621904,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          239,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          208,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          188,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          242,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          280,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.22413793103448276,
+      "macro_f1": 0.1855525530935367,
+      "per_class_f1": {
+        "Walking": 0.46495726495726497,
+        "Upstairs": 0.1437578814627995,
+        "Downstairs": 0.319047619047619,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          136,
+          15,
+          91,
+          0,
+          0
+        ],
+        [
+          102,
+          57,
+          49,
+          0,
+          0
+        ],
+        [
+          102,
+          19,
+          67,
+          0,
+          0
+        ],
+        [
+          0,
+          228,
+          14,
+          0,
+          0
+        ],
+        [
+          3,
+          266,
+          11,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.20689655172413793,
+      "macro_f1": 0.1529888816895749,
+      "per_class_f1": {
+        "Walking": 0.5325936199722607,
+        "Upstairs": 0.011799410029498525,
+        "Downstairs": 0.22055137844611528,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          192,
+          0,
+          50,
+          0,
+          0
+        ],
+        [
+          125,
+          4,
+          79,
+          0,
+          0
+        ],
+        [
+          144,
+          0,
+          44,
+          0,
+          0
+        ],
+        [
+          11,
+          206,
+          25,
+          0,
+          0
+        ],
+        [
+          7,
+          260,
+          13,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.28448275862068967,
+      "macro_f1": 0.15765028172960185,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.34065934065934067,
+        "Downstairs": 0.0,
+        "Sitting": 0.4475920679886686,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          100,
+          0,
+          142,
+          0
+        ],
+        [
+          0,
+          93,
+          0,
+          115,
+          0
+        ],
+        [
+          0,
+          145,
+          0,
+          43,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          237,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          280,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3456896551724138,
+      "macro_f1": 0.24539370878045758,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.5144356955380578,
+        "Downstairs": 0.04918032786885246,
+        "Sitting": 0.07936507936507936,
+        "Standing": 0.5839874411302983
+      },
+      "confusion": [
+        [
+          0,
+          214,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          196,
+          12,
+          0,
+          0
+        ],
+        [
+          45,
+          134,
+          9,
+          0,
+          0
+        ],
+        [
+          16,
+          10,
+          35,
+          10,
+          171
+        ],
+        [
+          0,
+          0,
+          94,
+          0,
+          186
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.24310344827586206,
+      "macro_f1": 0.22692244381520849,
+      "per_class_f1": {
+        "Walking": 0.31382978723404253,
+        "Upstairs": 0.2906574394463668,
+        "Downstairs": 0.2929061784897025,
+        "Sitting": 0.23721881390593047,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          118,
+          24,
+          78,
+          22,
+          0
+        ],
+        [
+          62,
+          42,
+          92,
+          12,
+          0
+        ],
+        [
+          118,
+          6,
+          64,
+          0,
+          0
+        ],
+        [
+          87,
+          9,
+          15,
+          58,
+          73
+        ],
+        [
+          125,
+          0,
+          0,
+          155,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.33793103448275863,
+      "macro_f1": 0.2642358748752375,
+      "per_class_f1": {
+        "Walking": 0.27672955974842767,
+        "Upstairs": 0.4275618374558304,
+        "Downstairs": 0.039525691699604744,
+        "Sitting": 0.00823045267489712,
+        "Standing": 0.5691318327974276
+      },
+      "confusion": [
+        [
+          88,
+          123,
+          1,
+          0,
+          30
+        ],
+        [
+          42,
+          121,
+          2,
+          0,
+          43
+        ],
+        [
+          70,
+          112,
+          5,
+          0,
+          1
+        ],
+        [
+          91,
+          2,
+          57,
+          1,
+          91
+        ],
+        [
+          103,
+          0,
+          0,
+          0,
+          177
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.36724137931034484,
+      "macro_f1": 0.32548515522839344,
+      "per_class_f1": {
+        "Walking": 0.2725880551301684,
+        "Upstairs": 0.46443514644351463,
+        "Downstairs": 0.20441988950276244,
+        "Sitting": 0.05622489959839357,
+        "Standing": 0.629757785467128
+      },
+      "confusion": [
+        [
+          89,
+          90,
+          58,
+          0,
+          5
+        ],
+        [
+          48,
+          111,
+          42,
+          0,
+          7
+        ],
+        [
+          82,
+          69,
+          37,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          37,
+          7,
+          104
+        ],
+        [
+          98,
+          0,
+          0,
+          0,
+          182
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.36637931034482757,
+      "macro_f1": 0.32259682131900147,
+      "per_class_f1": {
+        "Walking": 0.2664714494875549,
+        "Upstairs": 0.48698884758364314,
+        "Downstairs": 0.08979591836734693,
+        "Sitting": 0.17687074829931973,
+        "Standing": 0.5928571428571429
+      },
+      "confusion": [
+        [
+          91,
+          114,
+          16,
+          9,
+          12
+        ],
+        [
+          58,
+          131,
+          8,
+          10,
+          1
+        ],
+        [
+          92,
+          85,
+          11,
+          0,
+          0
+        ],
+        [
+          93,
+          0,
+          22,
+          26,
+          101
+        ],
+        [
+          107,
+          0,
+          0,
+          7,
+          166
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.35344827586206895,
+      "macro_f1": 0.327253764817682,
+      "per_class_f1": {
+        "Walking": 0.27586206896551724,
+        "Upstairs": 0.502092050209205,
+        "Downstairs": 0.1003584229390681,
+        "Sitting": 0.20689655172413793,
+        "Standing": 0.5510597302504817
+      },
+      "confusion": [
+        [
+          100,
+          87,
+          42,
+          13,
+          0
+        ],
+        [
+          62,
+          120,
+          16,
+          10,
+          0
+        ],
+        [
+          111,
+          63,
+          14,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          19,
+          33,
+          96
+        ],
+        [
+          116,
+          0,
+          0,
+          21,
+          143
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.46120689655172414,
+      "macro_f1": 0.455671047796289,
+      "per_class_f1": {
+        "Walking": 0.4343891402714932,
+        "Upstairs": 0.5131313131313131,
+        "Downstairs": 0.27906976744186046,
+        "Sitting": 0.48089887640449436,
+        "Standing": 0.5708661417322834
+      },
+      "confusion": [
+        [
+          96,
+          64,
+          82,
+          0,
+          0
+        ],
+        [
+          19,
+          127,
+          62,
+          0,
+          0
+        ],
+        [
+          85,
+          43,
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          37,
+          107,
+          83
+        ],
+        [
+          0,
+          38,
+          1,
+          96,
+          145
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.3931034482758621,
+      "macro_f1": 0.3471259110627686,
+      "per_class_f1": {
+        "Walking": 0.386052303860523,
+        "Upstairs": 0.5263157894736842,
+        "Downstairs": 0.05970149253731343,
+        "Sitting": 0.3181818181818182,
+        "Standing": 0.44537815126050423
+      },
+      "confusion": [
+        [
+          155,
+          86,
+          1,
+          0,
+          0
+        ],
+        [
+          68,
+          140,
+          0,
+          0,
+          0
+        ],
+        [
+          138,
+          44,
+          6,
+          0,
+          0
+        ],
+        [
+          88,
+          9,
+          6,
+          49,
+          90
+        ],
+        [
+          112,
+          45,
+          0,
+          17,
+          106
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.4,
+      "macro_f1": 0.3751609668867674,
+      "per_class_f1": {
+        "Walking": 0.3160690571049137,
+        "Upstairs": 0.5910931174089069,
+        "Downstairs": 0.1862348178137652,
+        "Sitting": 0.2524271844660194,
+        "Standing": 0.5299806576402321
+      },
+      "confusion": [
+        [
+          119,
+          97,
+          26,
+          0,
+          0
+        ],
+        [
+          62,
+          146,
+          0,
+          0,
+          0
+        ],
+        [
+          126,
+          39,
+          23,
+          0,
+          0
+        ],
+        [
+          89,
+          4,
+          10,
+          39,
+          100
+        ],
+        [
+          115,
+          0,
+          0,
+          28,
+          137
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.38620689655172413,
+      "macro_f1": 0.3729488787814942,
+      "per_class_f1": {
+        "Walking": 0.26822157434402333,
+        "Upstairs": 0.5263157894736842,
+        "Downstairs": 0.3597122302158273,
+        "Sitting": 0.20350877192982456,
+        "Standing": 0.5069860279441117
+      },
+      "confusion": [
+        [
+          92,
+          128,
+          22,
+          0,
+          0
+        ],
+        [
+          55,
+          150,
+          3,
+          0,
+          0
+        ],
+        [
+          88,
+          50,
+          50,
+          0,
+          0
+        ],
+        [
+          94,
+          10,
+          15,
+          29,
+          94
+        ],
+        [
+          115,
+          24,
+          0,
+          14,
+          127
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.39741379310344827,
+      "macro_f1": 0.38710289664810843,
+      "per_class_f1": {
+        "Walking": 0.29436038514442914,
+        "Upstairs": 0.5828343313373253,
+        "Downstairs": 0.2962962962962963,
+        "Sitting": 0.25705329153605017,
+        "Standing": 0.5049701789264414
+      },
+      "confusion": [
+        [
+          107,
+          105,
+          30,
+          0,
+          0
+        ],
+        [
+          61,
+          146,
+          1,
+          0,
+          0
+        ],
+        [
+          106,
+          42,
+          40,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          11,
+          41,
+          96
+        ],
+        [
+          117,
+          0,
+          0,
+          36,
+          127
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.4068965517241379,
+      "macro_f1": 0.3911014079416054,
+      "per_class_f1": {
+        "Walking": 0.39823982398239827,
+        "Upstairs": 0.437125748502994,
+        "Downstairs": 0.17857142857142858,
+        "Sitting": 0.4131147540983607,
+        "Standing": 0.5284552845528455
+      },
+      "confusion": [
+        [
+          181,
+          33,
+          28,
+          0,
+          0
+        ],
+        [
+          102,
+          73,
+          33,
+          0,
+          0
+        ],
+        [
+          143,
+          20,
+          25,
+          0,
+          0
+        ],
+        [
+          91,
+          0,
+          6,
+          63,
+          82
+        ],
+        [
+          150,
+          0,
+          0,
+          0,
+          130
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.3905172413793103,
+      "macro_f1": 0.3772745228108202,
+      "per_class_f1": {
+        "Walking": 0.31537450722733246,
+        "Upstairs": 0.5578231292517006,
+        "Downstairs": 0.2713864306784661,
+        "Sitting": 0.2074074074074074,
+        "Standing": 0.5343811394891945
+      },
+      "confusion": [
+        [
+          120,
+          44,
+          78,
+          0,
+          0
+        ],
+        [
+          68,
+          123,
+          17,
+          0,
+          0
+        ],
+        [
+          112,
+          30,
+          46,
+          0,
+          0
+        ],
+        [
+          99,
+          12,
+          10,
+          28,
+          93
+        ],
+        [
+          120,
+          24,
+          0,
+          0,
+          136
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.3870689655172414,
+      "macro_f1": 0.35438426938275597,
+      "per_class_f1": {
+        "Walking": 0.3097463284379172,
+        "Upstairs": 0.535645472061657,
+        "Downstairs": 0.1696113074204947,
+        "Sitting": 0.17358490566037735,
+        "Standing": 0.5833333333333334
+      },
+      "confusion": [
+        [
+          116,
+          97,
+          29,
+          0,
+          0
+        ],
+        [
+          61,
+          139,
+          8,
+          0,
+          0
+        ],
+        [
+          114,
+          50,
+          24,
+          0,
+          0
+        ],
+        [
+          98,
+          10,
+          34,
+          23,
+          77
+        ],
+        [
+          118,
+          15,
+          0,
+          0,
+          147
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.3939655172413793,
+      "macro_f1": 0.36392182039569787,
+      "per_class_f1": {
+        "Walking": 0.3,
+        "Upstairs": 0.556,
+        "Downstairs": 0.21908127208480566,
+        "Sitting": 0.16666666666666666,
+        "Standing": 0.5778611632270169
+      },
+      "confusion": [
+        [
+          111,
+          99,
+          32,
+          0,
+          0
+        ],
+        [
+          59,
+          139,
+          10,
+          0,
+          0
+        ],
+        [
+          111,
+          46,
+          31,
+          0,
+          0
+        ],
+        [
+          98,
+          1,
+          22,
+          22,
+          99
+        ],
+        [
+          119,
+          7,
+          0,
+          0,
+          154
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 45,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.4017241379310345,
+      "macro_f1": 0.3683424826245256,
+      "per_class_f1": {
+        "Walking": 0.2808022922636103,
+        "Upstairs": 0.5372050816696915,
+        "Downstairs": 0.2490272373540856,
+        "Sitting": 0.17358490566037735,
+        "Standing": 0.6010928961748634
+      },
+      "confusion": [
+        [
+          98,
+          132,
+          12,
+          0,
+          0
+        ],
+        [
+          56,
+          148,
+          4,
+          0,
+          0
+        ],
+        [
+          93,
+          63,
+          32,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          21,
+          23,
+          104
+        ],
+        [
+          115,
+          0,
+          0,
+          0,
+          165
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "RF",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.46649484536082475,
+      "macro_f1": 0.33821599467527447,
+      "per_class_f1": {
+        "Walking": 0.4720194647201946,
+        "Upstairs": 0.591304347826087,
+        "Downstairs": 0.0,
+        "Sitting": 0.6277561608300908,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          97,
+          147,
+          0,
+          13,
+          0
+        ],
+        [
+          5,
+          204,
+          0,
+          0,
+          0
+        ],
+        [
+          52,
+          130,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          242,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          265,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "RF",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.24914089347079038,
+      "macro_f1": 0.19366843222892555,
+      "per_class_f1": {
+        "Walking": 0.49544072948328266,
+        "Upstairs": 0.18796992481203006,
+        "Downstairs": 0.28493150684931506,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          163,
+          27,
+          67,
+          0,
+          0
+        ],
+        [
+          115,
+          75,
+          19,
+          0,
+          0
+        ],
+        [
+          106,
+          33,
+          52,
+          0,
+          0
+        ],
+        [
+          11,
+          195,
+          36,
+          0,
+          0
+        ],
+        [
+          6,
+          259,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "RF",
+      "method": "CORAL",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.2422680412371134,
+      "macro_f1": 0.1826217058535081,
+      "per_class_f1": {
+        "Walking": 0.5040871934604905,
+        "Upstairs": 0.1306122448979592,
+        "Downstairs": 0.2784090909090909,
+        "Sitting": 0.0,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          185,
+          21,
+          51,
+          0,
+          0
+        ],
+        [
+          116,
+          48,
+          45,
+          0,
+          0
+        ],
+        [
+          113,
+          29,
+          49,
+          0,
+          0
+        ],
+        [
+          45,
+          187,
+          10,
+          0,
+          0
+        ],
+        [
+          18,
+          241,
+          6,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Unadapted",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3015463917525773,
+      "macro_f1": 0.21878870980525575,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3496143958868895,
+        "Downstairs": 0.2318840579710145,
+        "Sitting": 0.5124450951683748,
+        "Standing": 0.0
+      },
+      "confusion": [
+        [
+          0,
+          119,
+          76,
+          62,
+          0
+        ],
+        [
+          0,
+          136,
+          38,
+          35,
+          0
+        ],
+        [
+          0,
+          138,
+          40,
+          13,
+          0
+        ],
+        [
+          0,
+          67,
+          0,
+          175,
+          0
+        ],
+        [
+          0,
+          109,
+          0,
+          156,
+          0
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Normalization",
+      "labels_per_activity": 0,
+      "repetition": null,
+      "accuracy": 0.3479381443298969,
+      "macro_f1": 0.27708199091800845,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.4149377593360996,
+        "Downstairs": 0.10094637223974763,
+        "Sitting": 0.11627906976744186,
+        "Standing": 0.7532467532467533
+      },
+      "confusion": [
+        [
+          0,
+          224,
+          33,
+          0,
+          0
+        ],
+        [
+          1,
+          200,
+          8,
+          0,
+          0
+        ],
+        [
+          58,
+          117,
+          16,
+          0,
+          0
+        ],
+        [
+          11,
+          175,
+          18,
+          15,
+          23
+        ],
+        [
+          0,
+          39,
+          51,
+          1,
+          174
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 1,
+      "accuracy": 0.30584192439862545,
+      "macro_f1": 0.25386884390659137,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3194192377495463,
+        "Downstairs": 0.24285714285714285,
+        "Sitting": 0.29652996845425866,
+        "Standing": 0.4105378704720088
+      },
+      "confusion": [
+        [
+          0,
+          82,
+          45,
+          4,
+          126
+        ],
+        [
+          0,
+          88,
+          10,
+          0,
+          111
+        ],
+        [
+          12,
+          87,
+          34,
+          24,
+          34
+        ],
+        [
+          0,
+          7,
+          0,
+          47,
+          188
+        ],
+        [
+          0,
+          78,
+          0,
+          0,
+          187
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 1,
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.36154314806589616,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3292181069958848,
+        "Downstairs": 0.3582089552238806,
+        "Sitting": 0.5166402535657686,
+        "Standing": 0.603648424543947
+      },
+      "confusion": [
+        [
+          0,
+          60,
+          68,
+          85,
+          44
+        ],
+        [
+          0,
+          80,
+          16,
+          72,
+          41
+        ],
+        [
+          16,
+          51,
+          60,
+          64,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          163,
+          71
+        ],
+        [
+          0,
+          78,
+          0,
+          5,
+          182
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 1,
+      "accuracy": 0.43900343642611683,
+      "macro_f1": 0.38920519868104997,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3298611111111111,
+        "Downstairs": 0.3488372093023256,
+        "Sitting": 0.5840978593272171,
+        "Standing": 0.6832298136645962
+      },
+      "confusion": [
+        [
+          0,
+          85,
+          72,
+          74,
+          26
+        ],
+        [
+          0,
+          95,
+          21,
+          83,
+          10
+        ],
+        [
+          14,
+          75,
+          60,
+          42,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          191,
+          17
+        ],
+        [
+          0,
+          78,
+          0,
+          22,
+          165
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 1,
+      "accuracy": 0.4372852233676976,
+      "macro_f1": 0.3830025029303476,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3042671614100185,
+        "Downstairs": 0.3488372093023256,
+        "Sitting": 0.593939393939394,
+        "Standing": 0.66796875
+      },
+      "confusion": [
+        [
+          0,
+          74,
+          65,
+          74,
+          44
+        ],
+        [
+          0,
+          82,
+          28,
+          79,
+          20
+        ],
+        [
+          16,
+          62,
+          60,
+          53,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          196,
+          12
+        ],
+        [
+          0,
+          78,
+          0,
+          16,
+          171
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 1,
+      "accuracy": 0.44673539518900346,
+      "macro_f1": 0.39002780668832804,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3131115459882583,
+        "Downstairs": 0.372972972972973,
+        "Sitting": 0.6984667802385008,
+        "Standing": 0.565587734241908
+      },
+      "confusion": [
+        [
+          0,
+          63,
+          79,
+          47,
+          68
+        ],
+        [
+          0,
+          80,
+          31,
+          25,
+          73
+        ],
+        [
+          16,
+          57,
+          69,
+          47,
+          2
+        ],
+        [
+          0,
+          24,
+          0,
+          205,
+          13
+        ],
+        [
+          0,
+          78,
+          0,
+          21,
+          166
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 2,
+      "accuracy": 0.38230240549828176,
+      "macro_f1": 0.32325827529642737,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.2928709055876686,
+        "Downstairs": 0.2777777777777778,
+        "Sitting": 0.6266233766233766,
+        "Standing": 0.41901931649331353
+      },
+      "confusion": [
+        [
+          0,
+          74,
+          24,
+          50,
+          109
+        ],
+        [
+          0,
+          76,
+          2,
+          27,
+          104
+        ],
+        [
+          11,
+          65,
+          35,
+          58,
+          22
+        ],
+        [
+          0,
+          17,
+          0,
+          193,
+          32
+        ],
+        [
+          0,
+          78,
+          0,
+          46,
+          141
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 2,
+      "accuracy": 0.42955326460481097,
+      "macro_f1": 0.3902007507072622,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.304,
+        "Downstairs": 0.37423312883435583,
+        "Sitting": 0.8283261802575107,
+        "Standing": 0.4444444444444444
+      },
+      "confusion": [
+        [
+          0,
+          67,
+          60,
+          4,
+          126
+        ],
+        [
+          0,
+          76,
+          14,
+          0,
+          119
+        ],
+        [
+          14,
+          62,
+          61,
+          10,
+          44
+        ],
+        [
+          0,
+          8,
+          0,
+          193,
+          41
+        ],
+        [
+          0,
+          78,
+          0,
+          17,
+          170
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 2,
+      "accuracy": 0.43470790378006874,
+      "macro_f1": 0.37951885206169045,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3157894736842105,
+        "Downstairs": 0.36046511627906974,
+        "Sitting": 0.7266187050359713,
+        "Standing": 0.4947209653092006
+      },
+      "confusion": [
+        [
+          0,
+          56,
+          70,
+          37,
+          94
+        ],
+        [
+          0,
+          78,
+          21,
+          6,
+          104
+        ],
+        [
+          14,
+          56,
+          62,
+          46,
+          13
+        ],
+        [
+          0,
+          17,
+          0,
+          202,
+          23
+        ],
+        [
+          0,
+          78,
+          0,
+          23,
+          164
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 2,
+      "accuracy": 0.4252577319587629,
+      "macro_f1": 0.37164657459494654,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3079922027290448,
+        "Downstairs": 0.3674540682414698,
+        "Sitting": 0.6339144215530903,
+        "Standing": 0.5488721804511278
+      },
+      "confusion": [
+        [
+          0,
+          59,
+          81,
+          59,
+          58
+        ],
+        [
+          0,
+          79,
+          39,
+          41,
+          50
+        ],
+        [
+          14,
+          58,
+          70,
+          48,
+          1
+        ],
+        [
+          0,
+          30,
+          0,
+          200,
+          12
+        ],
+        [
+          0,
+          78,
+          0,
+          41,
+          146
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 2,
+      "accuracy": 0.44415807560137455,
+      "macro_f1": 0.38966312801952585,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3130081300813008,
+        "Downstairs": 0.38974358974358975,
+        "Sitting": 0.7097902097902098,
+        "Standing": 0.5357737104825291
+      },
+      "confusion": [
+        [
+          0,
+          56,
+          82,
+          42,
+          77
+        ],
+        [
+          0,
+          77,
+          41,
+          15,
+          76
+        ],
+        [
+          16,
+          51,
+          76,
+          44,
+          4
+        ],
+        [
+          0,
+          21,
+          0,
+          203,
+          18
+        ],
+        [
+          0,
+          78,
+          0,
+          26,
+          161
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 1,
+      "repetition": 3,
+      "accuracy": 0.3427835051546392,
+      "macro_f1": 0.3029143131373333,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.32608695652173914,
+        "Downstairs": 0.3391812865497076,
+        "Sitting": 0.4666666666666667,
+        "Standing": 0.38263665594855306
+      },
+      "confusion": [
+        [
+          0,
+          62,
+          72,
+          34,
+          89
+        ],
+        [
+          0,
+          75,
+          21,
+          72,
+          41
+        ],
+        [
+          17,
+          38,
+          58,
+          58,
+          20
+        ],
+        [
+          0,
+          7,
+          0,
+          147,
+          88
+        ],
+        [
+          0,
+          69,
+          0,
+          77,
+          119
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 5,
+      "repetition": 3,
+      "accuracy": 0.3857388316151203,
+      "macro_f1": 0.3386490716830751,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.33260393873085337,
+        "Downstairs": 0.35172413793103446,
+        "Sitting": 0.6094570928196147,
+        "Standing": 0.39946018893387314
+      },
+      "confusion": [
+        [
+          0,
+          55,
+          46,
+          33,
+          123
+        ],
+        [
+          0,
+          76,
+          2,
+          18,
+          113
+        ],
+        [
+          12,
+          41,
+          51,
+          56,
+          31
+        ],
+        [
+          0,
+          7,
+          0,
+          174,
+          61
+        ],
+        [
+          0,
+          69,
+          0,
+          48,
+          148
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 10,
+      "repetition": 3,
+      "accuracy": 0.39948453608247425,
+      "macro_f1": 0.3418279949117219,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3182711198428291,
+        "Downstairs": 0.3561643835616438,
+        "Sitting": 0.6117969821673526,
+        "Standing": 0.42290748898678415
+      },
+      "confusion": [
+        [
+          0,
+          62,
+          76,
+          58,
+          61
+        ],
+        [
+          0,
+          81,
+          33,
+          68,
+          27
+        ],
+        [
+          14,
+          63,
+          65,
+          47,
+          2
+        ],
+        [
+          0,
+          16,
+          0,
+          223,
+          3
+        ],
+        [
+          0,
+          78,
+          0,
+          91,
+          96
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 20,
+      "repetition": 3,
+      "accuracy": 0.42869415807560135,
+      "macro_f1": 0.3771046125972606,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.3148479427549195,
+        "Downstairs": 0.3544973544973545,
+        "Sitting": 0.6896551724137931,
+        "Standing": 0.5265225933202358
+      },
+      "confusion": [
+        [
+          0,
+          84,
+          76,
+          36,
+          61
+        ],
+        [
+          0,
+          88,
+          44,
+          34,
+          43
+        ],
+        [
+          16,
+          73,
+          67,
+          34,
+          1
+        ],
+        [
+          0,
+          27,
+          0,
+          210,
+          5
+        ],
+        [
+          0,
+          78,
+          0,
+          53,
+          134
+        ]
+      ]
+    },
+    {
+      "direction": "wisdm_to_uci",
+      "seed": 46,
+      "model": "CNN",
+      "method": "Fine-tuning",
+      "labels_per_activity": 50,
+      "repetition": 3,
+      "accuracy": 0.42955326460481097,
+      "macro_f1": 0.3774029602778811,
+      "per_class_f1": {
+        "Walking": 0.0,
+        "Upstairs": 0.30711610486891383,
+        "Downstairs": 0.37398373983739835,
+        "Sitting": 0.674496644295302,
+        "Standing": 0.5314183123877917
+      },
+      "confusion": [
+        [
+          0,
+          72,
+          76,
+          44,
+          65
+        ],
+        [
+          0,
+          82,
+          33,
+          29,
+          65
+        ],
+        [
+          15,
+          64,
+          69,
+          41,
+          2
+        ],
+        [
+          0,
+          29,
+          0,
+          201,
+          12
+        ],
+        [
+          0,
+          78,
+          0,
+          39,
+          148
+        ]
+      ]
+    }
+  ]
+}
