@@ -1,0 +1,474 @@
+{
+  "uci": {
+    "42": {
+      "selected": {
+        "rate": 0.01,
+        "steps": 30,
+        "macro_f1": 0.845953201321832
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.8304620073845911
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.8296884058101479
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.824577051244219
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.8296884058101479
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.8346314367253163
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.845953201321832
+        }
+      ]
+    },
+    "43": {
+      "selected": {
+        "rate": 0.001,
+        "steps": 10,
+        "macro_f1": 0.9241391745664087
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.9241391745664087
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.9139271991319321
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.8817782061782301
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.9152239465276322
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.88806714591919
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.8907574840150356
+        }
+      ]
+    },
+    "44": {
+      "selected": {
+        "rate": 0.001,
+        "steps": 10,
+        "macro_f1": 0.8931016408588969
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.8931016408588969
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.8718369878183833
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.8652804599525586
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.879800853485064
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.8640175042348955
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.8343892778269538
+        }
+      ]
+    },
+    "45": {
+      "selected": {
+        "rate": 0.001,
+        "steps": 10,
+        "macro_f1": 0.9120485362855811
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.9120485362855811
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.889834305165014
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.8326993049051732
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.8923050129872353
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.8483861710233344
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.8572248094217763
+        }
+      ]
+    },
+    "46": {
+      "selected": {
+        "rate": 0.001,
+        "steps": 10,
+        "macro_f1": 0.9434508985736173
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.9434508985736173
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.9348908600454647
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.8653997829967839
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.9332483064262741
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.9052352452851361
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.838481642302311
+        }
+      ]
+    }
+  },
+  "wisdm": {
+    "42": {
+      "selected": {
+        "rate": 0.01,
+        "steps": 30,
+        "macro_f1": 0.7520696161497872
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.7408304048892285
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.7436235825048738
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.6999257275425366
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.7436235825048738
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.7272674096190256
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.7520696161497872
+        }
+      ]
+    },
+    "43": {
+      "selected": {
+        "rate": 0.001,
+        "steps": 30,
+        "macro_f1": 0.8140376390594433
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.8106090157677052
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.8122448114017636
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.8102888403077693
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.8140376390594433
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.8132429407856208
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.7915264935399098
+        }
+      ]
+    },
+    "44": {
+      "selected": {
+        "rate": 0.01,
+        "steps": 30,
+        "macro_f1": 0.43323867763943713
+      },
+      "eligible_validation_people": 4,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.3803614035087719
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.3807507666659806
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.4110020140563909
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.3807507666659806
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.4034988997385834
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.43323867763943713
+        }
+      ]
+    },
+    "45": {
+      "selected": {
+        "rate": 0.01,
+        "steps": 10,
+        "macro_f1": 0.8114252410491009
+      },
+      "eligible_validation_people": 5,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.7989562798279394
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.8086164506544169
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.8114252410491009
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.8043925870054551
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.8095115774174502
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.7924511618846822
+        }
+      ]
+    },
+    "46": {
+      "selected": {
+        "rate": 0.003,
+        "steps": 30,
+        "macro_f1": 0.7586829798357217
+      },
+      "eligible_validation_people": 4,
+      "scored_activity_ids": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "candidate_scores": [
+        {
+          "rate": 0.001,
+          "steps": 10,
+          "macro_f1": 0.735706193504653
+        },
+        {
+          "rate": 0.003,
+          "steps": 10,
+          "macro_f1": 0.7476128277852416
+        },
+        {
+          "rate": 0.01,
+          "steps": 10,
+          "macro_f1": 0.7563387010323693
+        },
+        {
+          "rate": 0.001,
+          "steps": 30,
+          "macro_f1": 0.7476128277852416
+        },
+        {
+          "rate": 0.003,
+          "steps": 30,
+          "macro_f1": 0.7586829798357217
+        },
+        {
+          "rate": 0.01,
+          "steps": 30,
+          "macro_f1": 0.7433055001661681
+        }
+      ]
+    }
+  }
+}
