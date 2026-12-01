@@ -31,7 +31,7 @@ Fine-tuning used 1, 5, 10, 20, or 50 non-overlapping labeled windows per activit
 
 CNN normalization increased mean macro F1 in both directions. The Random Forest responded differently by direction. Normalization and CORAL each improved on the unadapted Random Forest in all five UCI → WISDM splits, with mean gains of 11.5 and 9.3 percentage points, respectively. Both methods reduced its macro F1 in every WISDM → UCI split.
 
-![CNN macro F1 versus labeling budget in both transfer directions](../outputs/rq3/figure2_label_efficiency.png)
+![CNN macro F1 versus labeling budget in both transfer directions](figure2_label_efficiency.png)
 
 **Figure 2.** CNN label efficiency on held-out target participants. The error bars show one standard deviation across five split means after averaging three sampling runs within each split. The horizontal lines show the mean unadapted and normalization scores.
 
@@ -39,7 +39,7 @@ For WISDM → UCI, five labels (one per activity) improved CNN macro F1 over the
 
 For UCI → WISDM, normalization reached 23.7% mean macro F1, and fine-tuning means ranged from 13.9% to 16.7% across the five budgets. No fine-tuning budget improved macro F1 over the unadapted model in all five splits. Normalization raised mean walking F1 from 1.7% to 57.1% while sitting F1 fell from 34.2% to 3.2%, so the overall gain varied substantially by activity.
 
-The [results workbook](../outputs/rq3/rq3_results.xlsx) contains Table 3, the full budget sweep, per-class scores, individual runs, and the source-validation settings. The [vector figure](../outputs/rq3/figure2_label_efficiency.pdf) is ready to insert into the report.
+The [results workbook](rq3_results.xlsx) contains Table 3, the full budget sweep, per-class scores, individual runs, and the source-validation settings. The [vector figure](figure2_label_efficiency.pdf) is ready to insert into the report.
 
 ## Reproduction
 
