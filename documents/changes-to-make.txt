@@ -1,0 +1,26 @@
+Shubham and I trained WISDM on different subsets of WISDM participants. so we need to change some data points for consistency.
+
+We need to change the WISDM → UCI numbers so the abstract, Tables 1–2, and Figure 1 use the same baseline run as Table 3.
+
+Table 1 — WISDM → UCI cross-dataset
+RF accuracy: 0.442 ± 0.018 → 0.406 ± 0.036
+RF macro F1: 0.338 ± 0.032 → 0.269 ± 0.044
+CNN accuracy: 0.286 ± 0.045 → 0.298 ± 0.011
+CNN macro F1: 0.222 ± 0.030 → 0.202 ± 0.035
+
+Table 2 — WISDM → UCI per-class F1
+RF walking: 0.358 → 0.115
+RF upstairs: 0.570 → 0.520
+RF downstairs: 0.150 → 0.099
+RF standing: 0.001 → 0.000
+CNN upstairs: 0.355 → 0.359
+CNN downstairs: 0.322 → 0.200
+CNN sitting: 0.394 → 0.453
+CNN standing: 0.038 → 0.000
+
+Report text
+Abstract and §6.1, CNN macro F1 drop: 0.743 to 0.222 → 0.743 to 0.202
+§6.1, RF macro F1 drop: 0.715 to 0.338 → 0.714 to 0.269
+§6.2, standing F1 across both models and directions: 0.00–0.04 → 0.000
+Figure 1 discussion, CNN standing predicted as sitting: 83% → 79.4%
+Figure 1 discussion, CNN sitting correctly classified: 68% → 81.3%

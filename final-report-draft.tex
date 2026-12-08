@@ -1,0 +1,299 @@
+%% ACM "Large" single-column, single-spaced format.
+%% The `manuscript` option of acmart produces the required single-column,
+%% single-spaced "ACM Large" layout.
+\documentclass[manuscript,nonacm]{acmart}
+
+%% Keep the review-style line spacing off; `manuscript` already gives the
+%% large single-column format. `nonacm` removes conference/DOI boilerplate
+%% that is not relevant to a course submission.
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+
+\begin{document}
+
+\title{Cross-Domain Generalization for Wearable-Based Human Activity Recognition}
+
+\author{Siddharth Singh Taragi}
+\affiliation{%
+  \institution{University of Toronto}
+  \city{Toronto}
+  \country{Canada}}
+
+\author{Shubham Sharma}
+\affiliation{%
+  \institution{University of Toronto}
+  \city{Toronto}
+  \country{Canada}}
+
+\author{Andrew Goetz}
+\affiliation{%
+  \institution{University of Toronto}
+  \city{Toronto}
+  \country{Canada}}
+
+\renewcommand{\shortauthors}{Taragi, Sharma, and Goetz}
+
+\begin{abstract}
+Wearable and smartphone activity-recognition models often perform well within a single dataset but degrade when deployed on new people or on data collected under different conditions. We study this degradation using two independently collected accelerometer datasets, UCI HAR (waist-worn) and WISDM (pocket-worn), harmonized to accelerometer-only signals at 20~Hz in five-second windows over five shared activities, with subject-wise splits; harmonization also lowers UCI's sampling rate from 50~Hz to 20~Hz, a possible confound we return to in interpreting the cross-dataset results. We evaluate a Random Forest and a 1D CNN in three conditions---in-domain, unseen subjects, and cross-dataset in both directions---and test whether lightweight adaptation with limited target labels recovers performance. Averaged over five splits, subject-level shift causes only a mild change in macro F1, whereas cross-dataset transfer is severe: CNN macro F1 falls from 0.909 to 0.140 (UCI to WISDM) and from 0.743 to 0.202 (WISDM to UCI). Standing collapses for both models in both directions, and sitting acts as a strong attractor for the Random Forest. A controlled rotation perturbation is the most damaging synthetic change, but it harms dynamic activities more than static ones. This refines rather than refutes the orientation hypothesis: synthetic rotation and real placement change stress different parts of the signal, so orientation alone does not account for the static collapse, which likely also reflects other shifts such as the sampling-rate change. Adaptation helps unevenly: fine-tuning with 100 labeled target windows in total (20 per activity) raises WISDM-to-UCI macro F1 from 0.202 to 0.401, whereas no fine-tuning budget reliably improved UCI to WISDM, where label-free normalization gained about 0.097 with wide variance across splits. Cross-dataset shift, not subject variation, is the main obstacle to transfer in wearable activity recognition, and a small labeled sample helps in some transfer directions but not others.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Wearable devices and smartphones increasingly support human activity recognition (HAR) using inertial sensors to identify activities such as walking, sitting, standing, and climbing stairs. Machine-learning models achieve strong performance when training and testing data come from comparable conditions, but their reliability can deteriorate when they are applied to unseen individuals or to data collected under different conditions. A model that performs well within one dataset may not retain that reliability when transferred to a different population or collection environment.
+
+This problem is a form of distribution shift, where the statistical characteristics seen at deployment differ from those seen in training. In wearable HAR, such differences arise from variation in participants, sensor placement and orientation, device characteristics, and collection protocols. These factors should not be treated as interchangeable explanations for cross-dataset degradation. In particular, evaluating a model on unseen participants within one dataset addresses a different generalization problem from transferring it between two independently collected datasets.
+
+We examine subject-level generalization and cross-dataset transfer using the UCI HAR and WISDM datasets. We compare performance across evaluation settings, investigate whether degradation is concentrated in particular activity classes, and assess whether lightweight adaptation with a limited amount of labelled target data can recover some of the lost performance. Because multiple characteristics differ simultaneously between the two datasets, we interpret cross-dataset differences as evidence of aggregate domain shift rather than proof that a single factor caused the degradation. Controlled synthetic perturbations, where used, examine sensitivity to specified signal changes rather than reproduce every real-world condition. UCI HAR is downsampled from 50~Hz to 20~Hz to match WISDM, so sampling rate is not treated as an independent source of shift in the harmonized evaluation.
+
+The study is guided by three research questions:
+\begin{itemize}
+  \item \textbf{RQ1:} How much does model performance degrade under subject-level and cross-dataset distribution shifts?
+  \item \textbf{RQ2:} Which activity classes are most affected by domain shift, and how sensitive are they to selected signal perturbations?
+  \item \textbf{RQ3:} Can lightweight adaptation recover performance when only a limited amount of labelled target-domain data is available?
+\end{itemize}
+
+The contribution is a focused empirical account of how wearable HAR models behave across distinct forms of distribution shift, which activities are most vulnerable, and how much of the resulting loss can be recovered through lightweight adaptation with limited target labels.
+
+\section{Related Work}
+
+\subsection{Cross-Subject and Cross-Dataset Generalization}
+HAR models are often evaluated under relatively consistent conditions, but good performance in that setting does not establish generalization to unseen participants or independently collected datasets. Chang et al.~\cite{chang2020} examine unsupervised domain adaptation for robust HAR and highlight the importance of source--target distribution differences; Xu et al.~\cite{xu2023} study cross-person and cross-position recognition, showing the relevance of transfer methods when the user or sensor position changes. These studies motivate a distinction between subject-level and cross-dataset evaluation: a model's performance in one setting cannot be assumed to predict its performance in the other. Evaluating transfer in both directions between UCI HAR and WISDM lets us examine whether generalization depends on the source and target domains.
+
+\subsection{Sensor Variability and Domain Adaptation}
+Sensor placement and orientation alter the inertial signals recorded during an activity. Barua et al.~\cite{barua2024} study the effects of smartphone sensor orientation and placement, and Gil-Mart\'in et al.~\cite{gilmartin2023} use a consistent reference system to reduce orientation-related variability. Such variability may affect activities differently, which makes aggregate accuracy insufficient for understanding the structure of recognition errors. Beyond sensor-specific approaches, domain adaptation methods reduce source--target distribution differences: Chang et al.~\cite{chang2020} survey unsupervised adaptation, Chakma et al.~\cite{chakma2021} study adversarial multi-source adaptation, and Zhu et al.~\cite{zhu2025} combine domain adaptation with fused attention. We focus on comparatively lightweight normalization and alignment rather than a more complex adaptation architecture, and assess it through downstream classification against an unadapted baseline.
+
+\subsection{Personalization and Limited-Label Adaptation}
+A practical wearable system may lack extensive labelled data from every new user or environment, so personalization offers an alternative to training a model from scratch. Weiss and Lockhart~\cite{weiss2012} examine the impact of personalization on smartphone-based recognition, and few-shot cross-domain work~\cite{xu2023,zheng2026} illustrates interest in transfer that operates with limited target data. This motivates RQ3: whether a small labelled target sample can improve an existing model after transfer, compared against an unadapted baseline.
+
+\subsection{Research Gap and Study Positioning}
+Prior research establishes that generalization depends on more than within-dataset performance, but motivates a more integrated examination of how performance changes across evaluation settings, whether degradation concentrates in particular activities, and whether lightweight adaptation recovers some loss. Rather than proposing a new adaptation algorithm, we characterize the structure of transfer failures and evaluate whether modest target supervision improves portability, using subject-level evaluation, bidirectional UCI HAR $\leftrightarrow$ WISDM transfer, activity-specific error analysis, and limited-label adaptation.
+
+\section{System Design}
+
+\subsection{Baseline System and Harmonization}
+The baseline system converts raw tri-axial accelerometer recordings from two smartphone datasets into one harmonized representation on which identical models are trained and evaluated, through four stages: ingestion, harmonization, windowing and feature extraction, and subject-wise partitioning. A shared representation is what makes a fair cross-dataset comparison possible. Each dataset serves in turn as source (training) and target (evaluation).
+
+\begin{itemize}
+  \item \textbf{UCI HAR} --- 30 participants, waist-mounted phone, accelerometer + gyroscope at 50~Hz; six activities (walk, upstairs, downstairs, sit, stand, lay).
+  \item \textbf{WISDM} --- phone in front trouser pocket, accelerometer only at 20~Hz; six activities (walk, jog, upstairs, downstairs, sit, stand), as a continuous labelled time series.
+\end{itemize}
+
+\textbf{Harmonization.} Because the datasets differ in device, placement, rate, sensors, and labels, we apply fixed rules to both: keep the accelerometer only (drop UCI's gyroscope), resample UCI 50~Hz $\rightarrow$ 20~Hz, re-window to a common length (five seconds, 50\% overlap), and restrict to the five shared activities (walk, upstairs, downstairs, sit, stand), dropping jogging and laying. Acceleration units and gravity handling are kept consistent across both datasets. Each 20~Hz window contains 100 samples with a stride of 50.
+
+\textbf{Subject-wise splitting.} Overlapping windows and same-subject correlation would leak information, so all splits are by subject: each participant's windows fall in only one of train, validation, or test. Within-dataset evaluation therefore always uses unseen participants. Five seeds (42--46) define five subject-wise splits; 30\% of participants are held out for a test and 20\% of the remaining pool for validation.
+
+\textbf{Baseline models.} The two baselines are a Random Forest over hand-crafted time/frequency features and a 1D CNN over raw windows. Both are trained on source-domain training subjects and tuned only on source-domain validation subjects, so target performance reflects genuine transfer.
+
+The Random Forest uses 21 features per window: seven features computed on each of the three accelerometer axes (x, y, z). The seven per-axis features are the mean, standard deviation, minimum, maximum, median, root-mean-square (RMS), and dominant frequency, the last obtained from the FFT of the mean-centred axis signal with the zero-frequency bin excluded. Features are concatenated in x, y, z order, and the identical feature function is shared by both datasets so the representation is directly comparable across the transfer.
+
+For the WISDM workstream, after harmonization and dropping jogging the dataset yields 4{,}879 complete five-second windows from 36 participants. The raw stream contributed roughly 1.07 million valid samples; dropping the jogging activity removed 324{,}602 sample rows (about 30\% of the parsed data), leaving the five shared activities. Subject-wise splitting assigns 30\% of participants to the held-out test set and 20\% of the remaining pool to validation, with the balance used for training.
+
+\subsection{Adaptation Methods (RQ3)}
+To address RQ3 we apply three lightweight adaptation methods, assigned to the two baselines as follows. Normalization is applied to both models. CORAL feature alignment is applied only to the Random Forest, because it operates on the hand-crafted feature covariance. Supervised final-layer fine-tuning is applied only to the 1D CNN, because it updates network weights. Each method is evaluated separately in both transfer directions against its own unadapted baseline, using the same preprocessing and five shared activities.
+
+The adaptation protocol divides target participants into an adaptation group and a held-out test group. Only adaptation data is used to estimate normalization statistics, align features, or update the model; the test participants are excluded from adaptation and model selection throughout. The three methods are described in turn below.
+
+\textbf{Normalization.} This method keeps the trained parameters fixed and standardizes inputs using target statistics estimated from the unlabeled adaptation pool, per feature for the Random Forest and per accelerometer channel for the CNN. It requires no target labels.
+
+\textbf{CORAL (CORrelation ALignment)}~\cite{sun2016} applies to the Random Forest only. It whitens the source features and recolors them with the target-adaptation covariance, with identity-matrix regularization added to each covariance; the Random Forest is then retrained on the transformed source features using the original source labels and the baseline settings, and target inputs are standardized with the adaptation-pool statistics at evaluation. CORAL also requires no target labels.
+
+\textbf{Fine-tuning.} This method applies to the 1D CNN only. It reuses the source network, freezes the convolutional layers and their batch-normalization statistics, and updates only the final linear classifier with Adam and cross-entropy. Each run uses $k$ non-overlapping labelled windows per activity (total $5k$ labels), with larger budgets nesting the smaller ones, and starts from the same source checkpoint within a split.
+
+\section{Experiment Design}
+
+\subsection{Generalization Gap and Activity-Level Analysis (RQ1, RQ2)}
+Experiments compare subject-wise in-domain evaluation with cross-dataset transfer using consistent models, preprocessing, and evaluation procedures. We report accuracy, macro F1, and per-class F1. Macro F1 is emphasized because the data is class-imbalanced; per-class F1 and confusion matrices drive the RQ2 analysis.
+
+RQ1 evaluates both models under three conditions: in-domain (trained and evaluated on the same subjects --- the reference ceiling), unseen-subject (same dataset, held-out subjects --- isolates subject-level shift), and cross-dataset (UCI HAR $\leftrightarrow$ WISDM with held-out target participants --- combined differences in collection conditions and populations). The gap is the drop from in-domain to the unseen-subject and cross-dataset conditions. Each condition is repeated over the five subject-wise splits (mean $\pm$ std).
+
+RQ2 uses three analyses: per-class F1 across conditions (which activities lose most), confusion matrices (which pairs are confused, e.g.\ sitting vs.\ standing), and synthetic perturbations (rotation, noise, down-sampling) to test sensitivity to specific signal changes rather than identify the causes of cross-dataset errors.
+
+\subsection{Limited-Label Adaptation (RQ3)}
+We evaluate adaptation in both directions on the same five participant splits as the baselines. In each split, 70\% of target participants provide adaptation data and 30\% provide test data, with all five activities represented in both groups. The Random Forest is tested without adaptation, with normalization, and with CORAL; the CNN is tested without adaptation, with normalization, and with final-layer fine-tuning. The CNN learning rate (0.001, 0.003, 0.01) and number of full-batch updates (10 or 30) are chosen per source split using leave-one-validation-participant-out scoring before any target evaluation.
+
+Fine-tuning uses 1, 5, 10, 20, and 50 labelled windows per activity (5, 25, 50, 100, and 250 labels total), with three sampling repetitions per split and smaller budgets nested in larger ones. We average the three runs within each split before reporting the mean and standard deviation across the five splits. Macro F1 is the primary metric; we also report accuracy and per-class F1. Recovery is the percentage-point change in macro F1 relative to the corresponding unadapted baseline.
+
+\section{Hypotheses}
+\textbf{H1 (Generalization gap).} Cross-dataset shift degrades performance more than unseen-subject shift. We surmise that an unseen participant alters only the style of a movement, whereas an independently collected dataset alters the signal itself through differences in device, sampling rate, and placement. A model may therefore accommodate the stylistic variation represented in training yet remain unable to compensate for a wholesale change in signal generation. This ordering is also consistent with prior cross-domain HAR findings~\cite{chang2020,xu2023}.
+
+\textbf{H2 (Activity-level fragility).} Static activities (sitting, standing) degrade most under transfer. We reason that these activities involve negligible motion, so a near-stationary accelerometer registers principally the constant gravitational vector, and the two postures are distinguished largely by device orientation on the body. Given that the datasets are worn at the waist and in the pocket respectively, this orientation-dependent cue is expected to be the most fragile under transfer, whereas motion-defined dynamic activities should prove comparatively robust~\cite{barua2024}.
+
+\textbf{H3 (Perturbation sensitivity).} Among the perturbations, rotation harms the static activities most. This hypothesis follows directly from H2: if the static collapse is indeed driven by orientation, a synthetic rotation that varies orientation while holding other factors fixed should reproduce the effect and bear most heavily on sitting and standing. We frame it as a controlled test of the orientation explanation rather than a claim about the cause of cross-dataset degradation.
+
+\textbf{H4 (Limited-label adaptation).} Lightweight adaptation recovers a substantial part of the lost performance. We suppose that the cross-dataset gap reflects a shift in the input distribution rather than a change in the underlying task, since the same five activities are present in both datasets. It therefore seems plausible that re-aligning input statistics (normalization or CORAL) or lightly updating the classifier with a limited labelled sample (fine-tuning) would recover much of the loss without retraining from scratch, an expectation supported by prior personalization and few-shot adaptation work~\cite{weiss2012,zheng2026}.
+
+\section{Results}
+
+\subsection{Generalization Gap (RQ1)}
+Table~\ref{tab:rq1} reports the generalization gap for both transfer directions. Within each dataset, CNN macro F1 differed only slightly between the two held-out subject groups, with scores of 0.743 and 0.804 for WISDM and 0.909 and 0.881 for UCI. Cross-dataset transfer caused much larger drops. For UCI $\rightarrow$ WISDM, CNN macro F1 fell from 0.909 to 0.140, and Random Forest macro F1 fell from 0.853 to 0.076. For WISDM $\rightarrow$ UCI, CNN macro F1 fell from 0.743 to 0.202, and Random Forest macro F1 fell from 0.714 to 0.269. These results support H1 because the cross-dataset drops were much larger than the differences between subject groups within each dataset.
+
+\begin{table}[htbp]
+  \caption{RQ1 generalization gap. Accuracy and macro F1, mean $\pm$ std over five subject-wise splits (seeds 42--46), for both transfer directions.}
+  \label{tab:rq1}
+  \small
+  \begin{tabular}{llcccc}
+    \toprule
+    Model & Condition & \multicolumn{2}{c}{UCI$\rightarrow$WISDM} & \multicolumn{2}{c}{WISDM$\rightarrow$UCI} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+     &  & Acc. & Macro F1 & Acc. & Macro F1 \\
+    \midrule
+    Random Forest & In-domain      & $0.850 \pm 0.017$ & $0.853 \pm 0.018$ & $0.738 \pm 0.047$ & $0.714 \pm 0.059$ \\
+    Random Forest & Unseen-subject & $0.816 \pm 0.025$ & $0.817 \pm 0.023$ & $0.722 \pm 0.036$ & $0.708 \pm 0.063$ \\
+    Random Forest & Cross-dataset  & $0.104 \pm 0.051$ & $0.076 \pm 0.029$ & $0.406 \pm 0.036$ & $0.269 \pm 0.044$ \\
+    1D CNN        & In-domain      & $0.899 \pm 0.044$ & $0.909 \pm 0.041$ & $0.790 \pm 0.095$ & $0.743 \pm 0.098$ \\
+    1D CNN        & Unseen-subject & $0.872 \pm 0.020$ & $0.881 \pm 0.021$ & $0.831 \pm 0.064$ & $0.804 \pm 0.023$ \\
+    1D CNN        & Cross-dataset  & $0.164 \pm 0.042$ & $0.140 \pm 0.068$ & $0.298 \pm 0.011$ & $0.202 \pm 0.035$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Which Activities Break Down (RQ2)}
+\label{sec:activities}
+Table~\ref{tab:rq2} shows per-class F1. In-domain and unseen-subject scores are generally high across all five activities. Under cross-dataset transfer the collapse is concentrated in the static activities. Standing falls to near zero under transfer for every model in both directions (0.00--0.04 F1). Sitting survives better than standing but still drops sharply. Dynamic activities are uneven: walking collapses toward zero in several transfer settings, while the stair activities retain more signal than standing. This supports H2 --- the static activities are the most fragile under domain shift, consistent with sensitivity to orientation differences between the waist-mounted UCI phone and the pocket-mounted WISDM phone.
+
+\begin{table}[htbp]
+  \caption{RQ2 per-class F1, mean over five splits, for both transfer directions and both models.}
+  \label{tab:rq2}
+  \small
+  \begin{tabular}{llccccc}
+    \toprule
+    Model & Condition & Walking & Upstairs & Downstairs & Sitting & Standing \\
+    \midrule
+    RF (UCI$\rightarrow$WISDM)  & In-domain      & 0.832 & 0.839 & 0.910 & 0.831 & 0.851 \\
+    RF (UCI$\rightarrow$WISDM)  & Unseen-subject & 0.810 & 0.795 & 0.860 & 0.794 & 0.828 \\
+    RF (UCI$\rightarrow$WISDM)  & Cross-dataset  & 0.007 & 0.174 & 0.107 & 0.092 & 0.000 \\
+    CNN (UCI$\rightarrow$WISDM) & In-domain      & 0.972 & 0.960 & 0.978 & 0.809 & 0.825 \\
+    CNN (UCI$\rightarrow$WISDM) & Unseen-subject & 0.926 & 0.912 & 0.983 & 0.773 & 0.813 \\
+    CNN (UCI$\rightarrow$WISDM) & Cross-dataset  & 0.017 & 0.206 & 0.135 & 0.342 & 0.000 \\
+    RF (WISDM$\rightarrow$UCI)  & In-domain      & 0.831 & 0.464 & 0.382 & 0.926 & 0.968 \\
+    RF (WISDM$\rightarrow$UCI)  & Unseen-subject & 0.821 & 0.549 & 0.507 & 0.770 & 0.896 \\
+    RF (WISDM$\rightarrow$UCI)  & Cross-dataset  & 0.115 & 0.520 & 0.099 & 0.611 & 0.000 \\
+    CNN (WISDM$\rightarrow$UCI) & In-domain      & 0.864 & 0.612 & 0.623 & 0.705 & 0.911 \\
+    CNN (WISDM$\rightarrow$UCI) & Unseen-subject & 0.895 & 0.717 & 0.736 & 0.813 & 0.858 \\
+    CNN (WISDM$\rightarrow$UCI) & Cross-dataset  & 0.000 & 0.359 & 0.200 & 0.453 & 0.000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The confusion matrices (Figure~\ref{fig:confusion}) show the mechanism behind the collapse. Under WISDM$\rightarrow$UCI transfer, the Random Forest sends almost all static windows to a single class: 98\% of true sitting and over 99\% of true standing are predicted as sitting, so sitting becomes an attractor and standing is never recovered. The CNN shows the same pattern more diffusely, with standing predicted as sitting 79.4\% of the time and sitting retained at 81.3\%. Dynamic activities are scattered across the stair classes rather than collapsing onto one label. The pattern is consistent with the two phones recording static postures at different orientations, which makes the gravity component point differently and leaves sitting and standing nearly indistinguishable after transfer.
+
+To understand why the degradation concentrates on the static classes, we examined the measurement principle underlying posture recognition and concluded that the cause is largely physical and biomechanical rather than statistical. A stationary tri-axial accelerometer registers only the constant gravitational vector; a static posture is therefore encoded almost entirely by the direction of that vector, equivalently by the inclination of the trunk or limb relative to gravity. The angular separation between sitting and standing is small, and hip-worn accelerometry has distinguished the two using an inclination cut-point of approximately 11.6$^{\circ}$~\cite{vahaypya2018}. Because this cue is purely orientational, it is highly sensitive to sensor placement and mounting, a well-documented limitation of single-accelerometer recognition~\cite{barua2024}. When a model trained at one placement (the waist-mounted UCI device) is transferred to another (the pocket-mounted WISDM device), the learned mapping from sensor axes to postures no longer corresponds to the target geometry, and sitting and standing, already separated by only a few degrees, become nearly indistinguishable and collapse together. Dynamic activities prove comparatively robust. Their discriminative information resides in the oscillatory, time-varying acceleration of the gait cycle, a biomechanical signature of the movement itself that is largely preserved under a change of sensor orientation~\cite{lugade2014}. The collapse is thus a consequence of the underlying physics: static postures are defined by a gravitational direction that a change of sensor orientation destroys, whereas dynamic activities are defined by a motion pattern that it leaves intact.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/figure1_confusion_grid.png}
+  \caption{Confusion matrices (rows = true, columns = predicted), per condition and transfer direction. Bright off-diagonal cells on the static activities show sitting/standing being confused under cross-dataset shift.}
+  \label{fig:confusion}
+\end{figure}
+
+\subsection{Signal-Perturbation Sensitivity (RQ2, H3)}
+\label{sec:perturb}
+To test H3 we apply three controlled perturbations to the test windows of a source-trained 1D CNN and measure how per-activity F1 degrades: axis rotation (simulating a different phone orientation, 0--90$^{\circ}$), additive Gaussian noise scaled to each channel's standard deviation (0--1.0$\times$), and down-sampling to a lower effective rate (20--5~Hz). Each condition is run on both datasets and averaged over the five participant splits (seeds 42--46); Table~\ref{tab:perturb} reports macro F1 as each perturbation strengthens.
+
+\begin{table}[htbp]
+  \caption{Macro F1 (mean over five seeds) as each perturbation strengthens. Columns are successive strength levels; rotation/noise have five, down-sampling four. Clean = unperturbed.}
+  \label{tab:perturb}
+  \small
+  \begin{tabular}{llccccc}
+    \toprule
+    Dataset & Perturbation & Clean & Mild & Moderate & Strong & Strongest \\
+    \midrule
+    WISDM   & Rotation 0--90$^{\circ}$   & 0.80 & 0.68 & 0.50 & 0.41 & 0.26 \\
+    WISDM   & Noise 0--1.0$\times\sigma$ & 0.80 & 0.79 & 0.69 & 0.53 & 0.25 \\
+    WISDM   & Downsample 20--5~Hz        & 0.80 & 0.76 & 0.74 & 0.49 & ---  \\
+    UCI HAR & Rotation 0--90$^{\circ}$   & 0.88 & 0.82 & 0.56 & 0.35 & 0.12 \\
+    UCI HAR & Noise 0--1.0$\times\sigma$ & 0.88 & 0.88 & 0.87 & 0.58 & 0.35 \\
+    UCI HAR & Downsample 20--5~Hz        & 0.88 & 0.79 & 0.77 & 0.53 & ---  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/figure3_perturbations.png}
+  \caption{Per-activity F1 under signal perturbations, mean $\pm$ std over five seeds. Top row: WISDM; bottom row: UCI HAR. Solid lines = static activities (sitting, standing); dashed = dynamic (walking, upstairs, downstairs). Columns: rotation, noise, down-sampling.}
+  \label{fig:perturb}
+\end{figure}
+
+The result does not support H3 as originally stated. Rotation is clearly the most damaging of the three perturbations on both datasets, but it harms the dynamic activities more than the static ones: under full 90$^{\circ}$ rotation, walking F1 collapses from about 0.89 to 0.09 on WISDM and from 0.92 to 0.05 on UCI, while sitting remains the most resilient activity (WISDM 0.81 $\rightarrow$ 0.42). Averaged over five seeds, the mean dynamic-activity F1 drop under rotation exceeds the static drop on both datasets (WISDM 0.61 vs.\ 0.44; UCI 0.80 vs.\ 0.69). An earlier single-seed run had suggested the opposite for WISDM, but that was within-seed variance (rotation macro-F1 std reaches 0.21 across seeds); the five-seed average is stable and agrees with an independent implementation of the same experiment to within about 0.02 macro F1. The refined reading is that orientation change degrades recognition broadly and hits gait/dynamic activities hardest, because their discriminative signal is encoded in the axis-specific motion pattern that rotation scrambles; noise and down-sampling degrade both datasets without the activity-specific pattern.
+
+This reversal seemed at first to contradict the orientation account of Section~\ref{sec:activities}, so we examined it more closely. The two findings turn out to be consistent once we consider what signal each activity type actually carries. A static posture reduces to a single quantity: the direction of the constant gravity vector~\cite{vahaypya2018}. A rigid rotation simply maps that vector to another fixed vector, so after the network sees a few rotated windows it can re-anchor its decision with little loss. A dynamic activity is different. Its information is spread across the coordinated, time-varying waveforms of the three axes, specifically the inter-axis phase and amplitude relationships that encode the gait cycle~\cite{lugade2014}. Rotating the reference frame mixes these axes and destroys the cross-axis structure the convolutional filters depend on, and no simple re-anchoring can recover it.
+
+This asymmetry explains the apparent paradox. A synthetic rotation is hardest on the motion-coded dynamic classes, whereas a real cross-dataset placement change is hardest on the orientation-coded static classes, because H2 and H3 concern different mechanisms acting on different parts of the signal. The outcome also fits the broader observation that, when sensing or models are stressed, the low-motion static classes degrade first, since they carry the least intrinsic motion~\cite{li2026}. Being wrong about H3 therefore sharpened the account rather than weakening it. It rules out orientation alone as the explanation for the static collapse and attributes the orientation-fragility of gait to its cross-axis motion structure. Conclusively, since each activity type fails for a different reason, robust HAR systems must survive several independent perturbations at once, including placement changes, frame rotations, and sampling differences. As such designers need to pair mitigations to failure modes, matching each mechanism to the part of the signal it protects, rather than applying one remedy uniformly.
+
+\subsection{Limited-Label Adaptation (RQ3)}
+Table~\ref{tab:rq3} compares the adaptation methods at a 100-label budget against the unadapted baselines. Adaptation helps unevenly across directions. For WISDM$\rightarrow$UCI, CNN fine-tuning recovers the most: +19.9~pp macro F1 over the unadapted CNN (20.2\% $\rightarrow$ 40.1\%), and CNN normalization adds +9.5~pp with no target labels. For UCI$\rightarrow$WISDM, no fine-tuning budget improved macro F1 over the unadapted model in all five splits; here unlabeled normalization was the stronger option, and the Random Forest benefited from normalization (+11.5~pp) and CORAL (+9.3~pp). The Random Forest responds oppositely by direction: normalization and CORAL help for UCI$\rightarrow$WISDM but reduce macro F1 in every WISDM$\rightarrow$UCI split.
+
+\begin{table}[htbp]
+  \caption{RQ3 adaptation comparison on held-out target participants. Mean $\pm$ std across five splits. $\Delta$F1 is the paired change in macro F1 from the corresponding unadapted model, in percentage points.}
+  \label{tab:rq3}
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Model / method & Labels & \multicolumn{3}{c}{UCI$\rightarrow$WISDM} & \multicolumn{2}{c}{WISDM$\rightarrow$UCI} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-7}
+     &  & F1 (\%) & Acc. (\%) & $\Delta$F1 (pp) & F1 (\%) & $\Delta$F1 (pp) \\
+    \midrule
+    RF unadapted      & 0   & $7.6 \pm 2.9$  & $10.4 \pm 5.1$  & $0.0 \pm 0.0$   & $26.9 \pm 4.4$  & $0.0 \pm 0.0$ \\
+    RF normalization  & 0   & $19.1 \pm 2.8$ & $27.3 \pm 8.1$  & $+11.5 \pm 4.0$ & $17.5 \pm 2.0$  & $-9.3 \pm 3.5$ \\
+    RF CORAL          & 0   & $16.9 \pm 1.9$ & $17.3 \pm 3.9$  & $+9.3 \pm 4.2$  & $16.1 \pm 1.3$  & $-10.8 \pm 3.5$ \\
+    CNN unadapted     & 0   & $14.0 \pm 6.8$ & $16.4 \pm 4.2$  & $0.0 \pm 0.0$   & $20.2 \pm 3.5$  & $0.0 \pm 0.0$ \\
+    CNN normalization & 0   & $23.7 \pm 5.7$ & $38.9 \pm 11.6$ & $+9.7 \pm 11.3$ & $29.7 \pm 3.3$  & $+9.5 \pm 3.2$ \\
+    CNN fine-tuning   & 100 & $15.7 \pm 7.1$ & $17.1 \pm 4.3$  & $+1.7 \pm 7.8$  & $40.1 \pm 10.4$ & $+19.9 \pm 10.1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Figure~\ref{fig:labeleff} shows the CNN label-efficiency curve. For WISDM$\rightarrow$UCI, five labels (one per activity) already improved CNN macro F1 over the unadapted model in all five splits; the mean rose from 32.6\% at five labels to 38.6\% at 25 labels and gained a further 2.1~pp through 250 labels, so most of the recovery comes from the first handful of labels. At 100 labels, mean standing F1 rose from 0.0\% to 54.5\% and downstairs F1 from 20.0\% to 40.9\% --- the fine-tuning recovers exactly the static activity that collapsed in RQ2. For UCI$\rightarrow$WISDM, fine-tuning means ranged only from 13.9\% to 16.7\% across budgets and did not beat normalization, and normalization itself traded activities (walking F1 up from 1.7\% to 57.1\% while sitting fell from 34.2\% to 3.2\%).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/figure2_label_efficiency.png}
+  \caption{CNN label efficiency on held-out target participants. Error bars show one standard deviation across five split means after averaging three sampling runs within each split; horizontal lines mark the mean unadapted and normalization-only scores.}
+  \label{fig:labeleff}
+\end{figure}
+
+\section{Discussion}
+Three findings stand out. First, the generalization gap is driven by cross-dataset shift rather than subject variation: holding out subjects within a dataset costs little, while transferring between datasets at least halves the macro F1 (H1 supported). Second, the loss is not spread evenly across activities. The static postures, sitting and standing, break down the most, with standing reaching zero F1 under transfer and sitting acting as an attractor in the confusion matrices (H2 supported). This matches the expectation that waist- and pocket-mounted phones record gravity along different axes, which makes static postures the hardest to transfer. Third, a small amount of target supervision recovers substantial performance in one direction (WISDM$\rightarrow$UCI CNN fine-tuning, +19.9~pp, concentrated in the activities that had collapsed) but not the other (UCI$\rightarrow$WISDM), where unlabeled normalization was the better choice. Adaptation is therefore worth deploying, but its method and benefit depend on the transfer direction.
+
+The perturbation study (Section~\ref{sec:perturb}, Figure~\ref{fig:perturb}) resolves H3: rotation is the most damaging signal change, but across five seeds it degrades dynamic/gait activities more than static ones on both datasets, so H3 as originally stated is not supported. This refines rather than overturns the orientation account: orientation change remains the dominant perturbation, but it acts on different parts of the signal for different activities, so it is not specific to the static classes.
+
+Taken together, these results carry a single design implication. Because each activity type fails for a different physical reason, a robust HAR system must withstand several independent perturbations at once, including placement change, frame rotation, and sampling-rate differences. No single remedy covers all of them: the static classes break under the orientation mismatch between placements, gait breaks under the cross-axis scrambling of rotation, and transfer gains depend on direction. Designers should therefore pair mitigations to failure modes, matching each mechanism to the part of the signal it protects, rather than applying one defense uniformly.
+
+\textbf{Limitations.} Cross-dataset differences are interpreted as aggregate domain shift; we do not isolate individual causes. Results are averaged over five subject-wise splits of two datasets, and the absolute RQ3 macro-F1 levels remain low in the harder direction, so the recovered models are improved rather than deployment-ready.
+
+\section{Conclusion}
+We measured how wearable HAR models transfer across subjects and across datasets, which activities fail under shift, and how much limited target labelling recovers. Subject-level shift is mild; cross-dataset shift is severe and concentrated in the static activities, with standing collapsing to zero F1 and sitting absorbing its predictions. Lightweight adaptation recovers a large share of the loss for WISDM$\rightarrow$UCI with as few as a hundred target labels, but not for UCI$\rightarrow$WISDM, where unlabeled normalization is preferable. For practical systems, these results indicate that the main risk comes from cross-dataset deployment rather than from new users. Moreover, static activities require the most attention, and a direction-aware adaptation strategy with a small labeling budget is an effective mitigation. More broadly, because different activities fail for different physical reasons, mitigations should be matched to specific failure modes rather than applied uniformly.
+
+\begin{thebibliography}{99}
+
+\bibitem{chang2020} Youngjae Chang, Akhil Mathur, Anton Isopoussu, Junehwa Song, and Fahim Kawsar. 2020. A Systematic Study of Unsupervised Domain Adaptation for Robust Human-Activity Recognition. \textit{Proc. ACM IMWUT} 4, 1 (2020), Article 39, 1--30.
+
+\bibitem{xu2023} Quansheng Xu, Xifei Wei, Ruxue Bai, Shiming Li, and Zong Meng. 2023. Integration of Deep Adaptation Transfer Learning and Online Sequential Extreme Learning Machine for Cross-Person and Cross-Position Activity Recognition. \textit{Expert Systems with Applications} 212 (2023), Article 118807.
+
+\bibitem{barua2024} Arnab Barua, Xianta Jiang, and Daniel Fuller. 2024. The Effectiveness of Simple Heuristic Features in Sensor Orientation and Placement Problems in Human Activity Recognition Using a Single Smartphone Accelerometer. \textit{BioMedical Engineering OnLine} 23, 1 (2024), Article 21.
+
+\bibitem{gilmartin2023} Manuel Gil-Mart\'in, Javier L\'opez-Iniesta, Fernando Fern\'andez-Mart\'inez, and Rub\'en San-Segundo. 2023. Reducing the Impact of Sensor Orientation Variability in Human Activity Recognition Using a Consistent Reference System. \textit{Sensors} 23, 13 (2023), Article 5845.
+
+\bibitem{chakma2021} Avijoy Chakma, Abu Zaher Md Faridee, Md Abdullah Al Hafiz Khan, and Nirmalya Roy. 2021. Activity Recognition in Wearables Using Adversarial Multi-Source Domain Adaptation. \textit{Smart Health} 19 (2021), Article 100174.
+
+\bibitem{zhu2025} Tianyun Zhu, Yilin Dong, Yong Zhou, Changming Zhu, and Lei Cao. 2025. Cross-Domain Human Activity Recognition via Domain Adaptation and Fused Attention. \textit{IEEE J. Biomedical and Health Informatics} 29, 8 (2025), 5394--5404.
+
+\bibitem{weiss2012} Gary M. Weiss and Jeffrey W. Lockhart. 2012. The Impact of Personalization on Smartphone-Based Activity Recognition. In \textit{Proc. AAAI-12 Workshop on Activity Context Representation}, 98--104.
+
+\bibitem{zheng2026} Hao Zheng, Hongji Xu, Fei Gao, Yu Qiao, Zhikai Xu, Leyang Xu, and Jian Lai. 2026. Few-Shot Learning for Cross-Domain Human Activity Recognition Using Wearable Sensors. \textit{IEEE J. Biomedical and Health Informatics} (2026), online ahead of print.
+
+\bibitem{sun2016} Baochen Sun, Jiashi Feng, and Kate Saenko. 2016. Return of Frustratingly Easy Domain Adaptation. In \textit{Proceedings of the Thirtieth AAAI Conference on Artificial Intelligence (AAAI-16)}, 2058--2065.
+
+\bibitem{vahaypya2018} Henri V\"ah\"a-Ypy\"a, Pauliina Husu, Jaana Suni, Tommi Vasankari, and Harri Siev\"anen. 2018. Reliable recognition of lying, sitting, and standing with a hip-worn accelerometer. \textit{Scandinavian Journal of Medicine \& Science in Sports} 28, 3 (2018), 1092--1102.
+
+\bibitem{lugade2014} Vipul Lugade, Emma Fortune, Melissa Morrow, and Kenton Kaufman. 2014. Validity of using tri-axial accelerometers to measure human movement --- Part I: Posture and movement detection. \textit{Medical Engineering \& Physics} 36, 2 (2014), 169--176.
+
+\bibitem{li2026} Hao Li, Mingrui Zheng, Yasuyuki Tahara, and Yuichi Sei. 2026. Gravity-Aware Hierarchical Routing for Lightweight SensorLLM on Human Activity Recognition. arXiv:2606.04019.
+
+\end{thebibliography}
+
+\end{document}
